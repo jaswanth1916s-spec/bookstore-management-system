@@ -1,0 +1,126 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Payment Gateway - BookStore{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="glass-panel p-4 p-md-5">
+            <div class="text-center mb-4">
+                <i class="bi bi-shield-fill-check text-success display-5 mb-2"></i>
+                <h2 class="fw-bold" style="font-family: 'Playfair Display', serif;">Secure Checkout Payment</h2>
+                <p class="text-muted small">Order ID: <strong class="text-dark">#{{ order.id }}</strong> | Grand Total: <strong class="text-primary fs-5">₹{{ order.get_total_cost }}</strong></p>
+            </div>
+
+            <!-- Payment Method Tabs -->
+            <ul class="nav nav-tabs justify-content-center mb-4 border-0" id="paymentTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active border-0 bg-transparent text-dark fw-semibold" id="card-tab" data-bs-toggle="tab" data-bs-target="#card-pane" type="button" role="tab"><i class="bi bi-credit-card me-2"></i>Card (Stripe)</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link border-0 bg-transparent text-dark fw-semibold" id="upi-tab" data-bs-toggle="tab" data-bs-target="#upi-pane" type="button" role="tab"><i class="bi bi-qr-code me-2"></i>UPI (Razorpay)</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link border-0 bg-transparent text-dark fw-semibold" id="paypal-tab" data-bs-toggle="tab" data-bs-target="#paypal-pane" type="button" role="tab"><i class="bi bi-paypal me-2"></i>PayPal</button>
+                </li>
+            </ul>
+
+            <form method="post" action="{% url 'orders:order_payment' order.id %}" id="payment-form">
+                {% csrf_token %}
+                <input type="hidden" name="payment_method" id="selected-payment-method" value="Stripe">
+
+                <div class="tab-content" id="paymentTabContent">
+                    <!-- STRIPE CARD PANEL -->
+                    <div class="tab-pane fade show active" id="card-pane" role="tabpanel" aria-labelledby="card-tab">
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-muted">Cardholder Name</label>
+                            <input type="text" class="form-control form-control-glass py-2" placeholder="John Doe" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-muted">Card Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0 form-control-glass text-muted"><i class="bi bi-credit-card-2-front"></i></span>
+                                <input type="text" class="form-control form-control-glass border-start-0 ps-0" placeholder="4242 •••• •••• 4242" required>
+                            </div>
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-sm-6">
+                                <label class="form-label small fw-semibold text-muted">Expiration Date</label>
+                                <input type="text" class="form-control form-control-glass py-2" placeholder="MM / YY" required>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label small fw-semibold text-muted">CVC Code</label>
+                                <input type="password" class="form-control form-control-glass py-2" placeholder="•••" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RAZORPAY UPI PANEL -->
+                    <div class="tab-pane fade" id="upi-pane" role="tabpanel" aria-labelledby="upi-tab">
+                        <div class="text-center py-4 bg-light-subtle rounded border mb-4">
+                            <i class="bi bi-qr-code text-dark display-3 mb-2"></i>
+                            <h6 class="fw-semibold">Scan QR Code to Pay</h6>
+                            <p class="small text-muted mb-0">Use Google Pay, PhonePe, or Paytm to scan and pay.</p>
+                            <span class="badge bg-secondary mt-2">VPA ID: bookstore@razorpay</span>
+                        </div>
+                    </div>
+
+                    <!-- PAYPAL PANEL -->
+                    <div class="tab-pane fade" id="paypal-pane" role="tabpanel" aria-labelledby="paypal-tab">
+                        <div class="text-center py-4 bg-light-subtle rounded border mb-4">
+                            <i class="bi bi-paypal text-primary display-4 mb-2"></i>
+                            <h6 class="fw-semibold">PayPal Instant Express Checkout</h6>
+                            <p class="small text-muted mb-0">Redirect to PayPal to log in and authorize payment instantly.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Authorization -->
+                <button type="submit" class="btn btn-success w-100 py-3 fw-bold shadow-sm" id="pay-now-btn" style="background: var(--secondary-gradient) !important; border: none;">
+                    <i class="bi bi-lock-fill me-2"></i>Authorize Payment (₹{{ order.get_total_cost }})
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Custom overlay to simulate secure transaction loading spinner -->
+<div id="payment-overlay" class="position-fixed top-0 left-0 w-100 h-100 bg-dark d-none flex-column align-items-center justify-content-center text-white" style="z-index: 1050; --bs-bg-opacity: .85;">
+    <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    <h5 class="fw-bold mb-1">Authorizing Secure Transaction...</h5>
+    <p class="text-white-50 small">Communicating with payment gateway gateway networks. Do not close or refresh this page.</p>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const cardTab = document.getElementById('card-tab');
+    const upiTab = document.getElementById('upi-tab');
+    const paypalTab = document.getElementById('paypal-tab');
+    const methodInput = document.getElementById('selected-payment-method');
+    const payBtn = document.getElementById('pay-now-btn');
+    const form = document.getElementById('payment-form');
+    const overlay = document.getElementById('payment-overlay');
+
+    // Method selection togglers
+    cardTab.addEventListener('click', () => methodInput.value = 'Stripe');
+    upiTab.addEventListener('click', () => methodInput.value = 'Razorpay');
+    paypalTab.addEventListener('click', () => methodInput.value = 'PayPal');
+
+    // Simulate Authorization latency
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Show secure loader
+        overlay.classList.remove('d-none');
+        overlay.classList.add('d-flex');
+        
+        setTimeout(() => {
+            form.submit();
+        }, 1800);
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Help Center - BookStore{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="glass-panel p-4 p-md-5 mb-4 text-center">
+            <h1 class="fw-bold mb-3 text-dark" style="font-family: 'Playfair Display', serif;"><i class="bi bi-question-circle-fill text-primary me-2"></i>Help Center & Support</h1>
+            <p class="text-muted mb-5">Find quick answers or browse resource links to resolve issues regarding order fulfillment and payments.</p>
+            
+            <div class="row g-4 text-start">
+                <div class="col-md-6">
+                    <div class="glass-panel p-4 h-100 border border-light-subtle" style="background: rgba(255,255,255,0.15) !important;">
+                        <h5 class="fw-bold text-dark"><i class="bi bi-truck me-2 text-primary"></i>Shipping Policies</h5>
+                        <p class="text-muted small">Learn about dispatch times, delivery locations, and tracking order updates.</p>
+                        <a href="{% url 'books:shipping_policy' %}" class="btn btn-sm btn-outline-primary mt-2">Read Shipping Policy</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-panel p-4 h-100 border border-light-subtle" style="background: rgba(255,255,255,0.15) !important;">
+                        <h5 class="fw-bold text-dark"><i class="bi bi-arrow-left-right me-2 text-primary"></i>Returns & Refunds</h5>
+                        <p class="text-muted small">Details on our refund timelines, return requests, and cancellation processes.</p>
+                        <a href="{% url 'books:returns_policy' %}" class="btn btn-sm btn-outline-primary mt-2">Read Returns Policy</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-panel p-4 h-100 border border-light-subtle" style="background: rgba(255,255,255,0.15) !important;">
+                        <h5 class="fw-bold text-dark"><i class="bi bi-patch-question me-2 text-primary"></i>Frequently Asked Questions</h5>
+                        <p class="text-muted small">Read through curated questions voted helpful by our customer community.</p>
+                        <a href="{% url 'books:qa' %}" class="btn btn-sm btn-outline-primary mt-2">Browse FAQ Q&A</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-panel p-4 h-100 border border-light-subtle" style="background: rgba(255,255,255,0.15) !important;">
+                        <h5 class="fw-bold text-dark"><i class="bi bi-envelope-open me-2 text-primary"></i>Contact Support</h5>
+                        <p class="text-muted small">Submit a message directly to our staff queue for manual support updates.</p>
+                        <a href="{% url 'books:contact' %}" class="btn btn-sm btn-outline-primary mt-2">Contact Form</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

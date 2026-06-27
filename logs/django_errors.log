@@ -1,0 +1,793 @@
+ERROR 2026-01-14 19:49:52,388 log Internal Server Error: / C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+Traceback (most recent call last):
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\books\views.py", line 40, in book_list
+    return render(request, 'books/book/list.html', context)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 325, in render
+    return nodelist.render(context)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 478, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\urls\resolvers.py", line 848, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'register' not found. 'register' is not a valid view function or pattern name.
+ERROR 2026-01-14 19:49:52,402 basehttp "GET / HTTP/1.1" 500 165406 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-01-14 19:49:53,022 log Not Found: /favicon.ico C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-01-14 19:49:53,023 basehttp "GET /favicon.ico HTTP/1.1" 404 3432 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-01-14 19:52:13,803 log Not Found: /search/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-01-14 19:52:13,804 basehttp "GET /search/?q=tholiprema HTTP/1.1" 404 2644 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-01-14 20:00:20,830 log Not Found: /favicon.ico C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-01-14 20:00:20,830 basehttp "GET /favicon.ico HTTP/1.1" 404 3539 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-01-14 20:06:59,707 basehttp "GET /static/images/no-image-available.jpg HTTP/1.1" 404 1947 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-01-14 20:07:03,013 log Not Found: /cart/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-01-14 20:07:03,014 basehttp "GET /cart/ HTTP/1.1" 404 2799 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-01-14 20:07:14,209 log Not Found: /cart/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-01-14 20:07:14,211 basehttp "GET /cart/ HTTP/1.1" 404 2799 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-01-14 20:07:19,780 basehttp "GET /static/images/no-image-available.jpg HTTP/1.1" 404 1947 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-01-14 20:07:20,789 basehttp "GET /static/images/no-image-available.jpg HTTP/1.1" 404 1947 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-01-14 20:07:23,065 basehttp "GET /static/images/no-image-available.jpg HTTP/1.1" 404 1947 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-01-14 20:07:24,479 basehttp "GET /static/images/no-image-available.jpg HTTP/1.1" 404 1947 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-01-14 20:07:26,280 basehttp "GET /static/images/no-image-available.jpg HTTP/1.1" 404 1947 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-01-14 20:12:16,248 basehttp "GET /static/images/no-image-available.svg HTTP/1.1" 404 1947 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-01-14 20:12:22,943 basehttp "GET /static/images/no-image-available.svg HTTP/1.1" 404 1947 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-01-14 20:12:27,100 basehttp "GET /static/images/no-image-available.svg HTTP/1.1" 404 1947 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+ERROR 2026-01-14 20:12:29,459 log Internal Server Error: /cart/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+Traceback (most recent call last):
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\cart\views.py", line 52, in cart_detail
+    return render(request, 'cart/detail.html', {'cart': cart})
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 325, in render
+    return nodelist.render(context)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 478, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\urls\resolvers.py", line 848, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'order_create' not found. 'order_create' is not a valid view function or pattern name.
+ERROR 2026-01-14 20:12:29,483 basehttp "GET /cart/ HTTP/1.1" 500 179701 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+ERROR 2026-01-14 20:23:42,058 log Internal Server Error: /cart/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+Traceback (most recent call last):
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\cart\views.py", line 52, in cart_detail
+    return render(request, 'cart/detail.html', {'cart': cart})
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 325, in render
+    return nodelist.render(context)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 478, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\urls\resolvers.py", line 848, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'order_create' not found. 'order_create' is not a valid view function or pattern name.
+ERROR 2026-01-14 20:23:42,130 basehttp "GET /cart/ HTTP/1.1" 500 179860 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+ERROR 2026-01-14 20:24:42,195 log Internal Server Error: /cart/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+Traceback (most recent call last):
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\cart\views.py", line 52, in cart_detail
+    return render(request, 'cart/detail.html', {'cart': cart})
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 325, in render
+    return nodelist.render(context)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 478, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\urls\resolvers.py", line 848, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'order_create' not found. 'order_create' is not a valid view function or pattern name.
+ERROR 2026-01-14 20:24:42,215 basehttp "GET /cart/ HTTP/1.1" 500 179843 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-03-06 13:53:23,711 log Not Found: /favicon.ico C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-03-06 13:53:23,713 basehttp "GET /favicon.ico HTTP/1.1" 404 3539 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+ERROR 2026-03-06 13:53:43,484 log Internal Server Error: /accounts/login/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+Traceback (most recent call last):
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader.py", line 42, in select_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\backends\django.py", line 33, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\engine.py", line 175, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\engine.py", line 157, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    return parser.parse()
+           ~~~~~~~~~~~~^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 510, in parse
+    raise self.error(token, e)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 508, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 295, in do_extends
+    nodelist = parser.parse()
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 510, in parse
+    raise self.error(token, e)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 508, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 295, in do_extends
+    nodelist = parser.parse()
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 510, in parse
+    raise self.error(token, e)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 508, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 228, in do_block
+    raise TemplateSyntaxError(
+        "'%s' tag with name '%s' appears more than once" % (bits[0], block_name)
+    )
+django.template.exceptions.TemplateSyntaxError: 'block' tag with name 'title' appears more than once
+ERROR 2026-03-06 13:53:43,494 basehttp "GET /accounts/login/ HTTP/1.1" 500 209853 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+ERROR 2026-03-06 13:56:05,009 log Internal Server Error: /accounts/login/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+Traceback (most recent call last):
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader.py", line 42, in select_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\backends\django.py", line 33, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\engine.py", line 175, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\engine.py", line 157, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    return parser.parse()
+           ~~~~~~~~~~~~^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 510, in parse
+    raise self.error(token, e)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 508, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 295, in do_extends
+    nodelist = parser.parse()
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 510, in parse
+    raise self.error(token, e)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 508, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 295, in do_extends
+    nodelist = parser.parse()
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 510, in parse
+    raise self.error(token, e)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 508, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 228, in do_block
+    raise TemplateSyntaxError(
+        "'%s' tag with name '%s' appears more than once" % (bits[0], block_name)
+    )
+django.template.exceptions.TemplateSyntaxError: 'block' tag with name 'title' appears more than once
+ERROR 2026-03-06 13:56:05,021 basehttp "GET /accounts/login/ HTTP/1.1" 500 209844 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+ERROR 2026-03-06 13:56:13,404 log Internal Server Error: /accounts/login/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+Traceback (most recent call last):
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader.py", line 42, in select_template
+    return engine.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\backends\django.py", line 33, in get_template
+    return Template(self.engine.get_template(template_name), self)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\engine.py", line 175, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\engine.py", line 157, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    return parser.parse()
+           ~~~~~~~~~~~~^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 510, in parse
+    raise self.error(token, e)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 508, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 295, in do_extends
+    nodelist = parser.parse()
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 510, in parse
+    raise self.error(token, e)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 508, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 295, in do_extends
+    nodelist = parser.parse()
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 510, in parse
+    raise self.error(token, e)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 508, in parse
+    compiled_result = compile_func(self, token)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 228, in do_block
+    raise TemplateSyntaxError(
+        "'%s' tag with name '%s' appears more than once" % (bits[0], block_name)
+    )
+django.template.exceptions.TemplateSyntaxError: 'block' tag with name 'title' appears more than once
+ERROR 2026-03-06 13:56:13,411 basehttp "GET /accounts/login/ HTTP/1.1" 500 209857 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-06-27 17:53:50,996 log Not Found: /favicon.ico C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-06-27 17:53:50,997 basehttp "GET /favicon.ico HTTP/1.1" 404 3926 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-06-27 18:12:34,736 base Method Not Allowed (GET): /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\views\generic\base.py 146
+WARNING 2026-06-27 18:12:34,736 log Method Not Allowed: /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-06-27 18:12:34,737 basehttp "GET /accounts/logout/ HTTP/1.1" 405 0 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-06-27 18:12:36,570 base Method Not Allowed (GET): /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\views\generic\base.py 146
+WARNING 2026-06-27 18:12:36,571 log Method Not Allowed: /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-06-27 18:12:36,572 basehttp "GET /accounts/logout/ HTTP/1.1" 405 0 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+ERROR 2026-06-27 18:16:30,121 log Internal Server Error: /orders/tracking/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+Traceback (most recent call last):
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\orders\views.py", line 197, in order_tracking
+    return render(request, "orders/tracking.html", {
+        "order": order,
+        "error_message": error_message
+    })
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 478, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\urls\resolvers.py", line 848, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'offers' not found. 'offers' is not a valid view function or pattern name.
+ERROR 2026-06-27 18:16:30,130 basehttp "GET /orders/tracking/ HTTP/1.1" 500 148506 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+ERROR 2026-06-27 18:16:40,853 log Internal Server Error: / C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+Traceback (most recent call last):
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\books\views.py", line 132, in book_list
+    return render(request, 'books/book/list.html', context)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 478, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\urls\resolvers.py", line 848, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'offers' not found. 'offers' is not a valid view function or pattern name.
+ERROR 2026-06-27 18:16:40,861 basehttp "GET / HTTP/1.1" 500 186811 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+ERROR 2026-06-27 18:17:45,280 log Internal Server Error: /cart/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+Traceback (most recent call last):
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\cart\views.py", line 52, in cart_detail
+    return render(request, 'cart/detail.html', {'cart': cart})
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 325, in render
+    return nodelist.render(context)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 241, in render
+    nodelist.append(node.render_annotated(context))
+                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 548, in render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 478, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\urls\resolvers.py", line 848, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'cart_update' with arguments '('',)' not found. 1 pattern(s) tried: ['cart/update/(?P<product_id>[0-9]+)/\\Z']
+ERROR 2026-06-27 18:17:45,296 basehttp "GET /cart/ HTTP/1.1" 500 204741 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+ERROR 2026-06-27 18:17:57,398 log Internal Server Error: /cart/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+Traceback (most recent call last):
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\cart\views.py", line 52, in cart_detail
+    return render(request, 'cart/detail.html', {'cart': cart})
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 325, in render
+    return nodelist.render(context)
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 241, in render
+    nodelist.append(node.render_annotated(context))
+                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 548, in render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\template\defaulttags.py", line 478, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\urls\base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\urls\resolvers.py", line 848, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'cart_update' with arguments '('',)' not found. 1 pattern(s) tried: ['cart/update/(?P<product_id>[0-9]+)/\\Z']
+ERROR 2026-06-27 18:17:57,415 basehttp "GET /cart/ HTTP/1.1" 500 204760 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-06-27 18:19:22,053 log Not Found: /qa/faq/vote/20/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-06-27 18:19:22,054 basehttp "POST /qa/faq/vote/20/ HTTP/1.1" 404 7256 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+ERROR 2026-06-27 18:19:33,873 log Internal Server Error: /blog/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+Traceback (most recent call last):
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\books\views.py", line 473, in blog_list
+    posts = BlogPost.objects.all().order_by('-published_date')
+            ^^^^^^^^
+NameError: name 'BlogPost' is not defined
+ERROR 2026-06-27 18:19:33,882 basehttp "GET /blog/ HTTP/1.1" 500 70982 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-06-27 18:20:16,936 base Method Not Allowed (GET): /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\views\generic\base.py 146
+WARNING 2026-06-27 18:20:16,939 log Method Not Allowed: /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-06-27 18:20:16,940 basehttp "GET /accounts/logout/ HTTP/1.1" 405 0 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-06-27 18:20:18,898 base Method Not Allowed (GET): /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\views\generic\base.py 146
+WARNING 2026-06-27 18:20:18,899 log Method Not Allowed: /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-06-27 18:20:18,899 basehttp "GET /accounts/logout/ HTTP/1.1" 405 0 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-06-27 18:20:21,151 base Method Not Allowed (GET): /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\views\generic\base.py 146
+WARNING 2026-06-27 18:20:21,152 log Method Not Allowed: /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-06-27 18:20:21,153 basehttp "GET /accounts/logout/ HTTP/1.1" 405 0 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+ERROR 2026-06-27 18:21:04,393 log Internal Server Error: /blog/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+Traceback (most recent call last):
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\books\views.py", line 473, in blog_list
+    posts = BlogPost.objects.all().order_by('-published_date')
+            ^^^^^^^^
+NameError: name 'BlogPost' is not defined
+ERROR 2026-06-27 18:21:04,397 basehttp "GET /blog/ HTTP/1.1" 500 70831 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+ERROR 2026-06-27 18:21:10,744 log Internal Server Error: /blog/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+Traceback (most recent call last):
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\jaswa\OneDrive\Desktop\book store\books\views.py", line 473, in blog_list
+    posts = BlogPost.objects.all().order_by('-published_date')
+            ^^^^^^^^
+NameError: name 'BlogPost' is not defined
+ERROR 2026-06-27 18:21:10,747 basehttp "GET /blog/ HTTP/1.1" 500 70831 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-06-27 18:24:21,508 base Method Not Allowed (GET): /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\views\generic\base.py 146
+WARNING 2026-06-27 18:24:21,508 log Method Not Allowed: /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-06-27 18:24:21,509 basehttp "GET /accounts/logout/ HTTP/1.1" 405 0 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-06-27 18:24:23,149 base Method Not Allowed (GET): /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\views\generic\base.py 146
+WARNING 2026-06-27 18:24:23,150 log Method Not Allowed: /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-06-27 18:24:23,151 basehttp "GET /accounts/logout/ HTTP/1.1" 405 0 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-06-27 18:24:54,182 base Method Not Allowed (GET): /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\views\generic\base.py 146
+WARNING 2026-06-27 18:24:54,183 log Method Not Allowed: /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-06-27 18:24:54,184 basehttp "GET /accounts/logout/ HTTP/1.1" 405 0 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-06-27 18:24:55,564 base Method Not Allowed (GET): /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\views\generic\base.py 146
+WARNING 2026-06-27 18:24:55,564 log Method Not Allowed: /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-06-27 18:24:55,565 basehttp "GET /accounts/logout/ HTTP/1.1" 405 0 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-06-27 18:24:55,726 base Method Not Allowed (GET): /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\views\generic\base.py 146
+WARNING 2026-06-27 18:24:55,727 log Method Not Allowed: /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-06-27 18:24:55,736 basehttp "GET /accounts/logout/ HTTP/1.1" 405 0 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-06-27 18:24:56,011 base Method Not Allowed (GET): /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\views\generic\base.py 146
+WARNING 2026-06-27 18:24:56,011 log Method Not Allowed: /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-06-27 18:24:56,012 basehttp "GET /accounts/logout/ HTTP/1.1" 405 0 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212
+WARNING 2026-06-27 18:24:56,238 base Method Not Allowed (GET): /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\views\generic\base.py 146
+WARNING 2026-06-27 18:24:56,238 log Method Not Allowed: /accounts/logout/ C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\utils\log.py 241
+WARNING 2026-06-27 18:24:56,239 basehttp "GET /accounts/logout/ HTTP/1.1" 405 0 C:\Users\jaswa\OneDrive\Desktop\book store\venv\Lib\site-packages\django\core\servers\basehttp.py 212

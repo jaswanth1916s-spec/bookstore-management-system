@@ -1,0 +1,40 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Privacy Policy - BookStore{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="glass-panel p-4 p-md-5 mb-4">
+            <h1 class="fw-bold mb-4 text-dark text-center" style="font-family: 'Playfair Display', serif;">Privacy Policy</h1>
+            <p class="text-muted text-center mb-5">Last updated: June 27, 2026</p>
+            
+            <div class="text-start">
+                <section class="mb-4">
+                    <h5 class="fw-bold text-dark"><i class="bi bi-shield-lock-fill text-primary me-2"></i>1. Information We Collect</h5>
+                    <p class="text-muted">We collect information to provide better services to all our users. This includes profile info (name, email, shipping address) entered during register and checkout, cookies to store theme preferences, and session data to manage shopping carts.</p>
+                </section>
+                
+                <section class="mb-4">
+                    <h5 class="fw-bold text-dark"><i class="bi bi-eye-slash-fill text-primary me-2"></i>2. How We Use Information</h5>
+                    <p class="text-muted">We use the collected details to process transactions, authorize secure dashboard sessions, deliver retail orders, and power our interactive AI Bookstore Assistant. We never sell or share user data with third-party advertising companies.</p>
+                </section>
+                
+                <section class="mb-4">
+                    <h5 class="fw-bold text-dark"><i class="bi bi-hdd-network-fill text-primary me-2"></i>3. Data Security</h5>
+                    <p class="text-muted">We implement robust security measures including hashing algorithms for passwords, CSRF middleware security on checkout forms, and secure sessions to prevent unauthorized database access.</p>
+                </section>
+                
+                <section class="mb-4">
+                    <h5 class="fw-bold text-dark"><i class="bi bi-envelope-fill text-primary me-2"></i>4. Contact Us</h5>
+                    <p class="text-muted">If you have any questions regarding this Privacy Policy, feel free to contact our support desk through the Contact page or email privacy@bookstore.example.com.</p>
+                </section>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="{% url 'books:book_list' %}" class="btn btn-gradient-primary px-4 py-2.5">Return to Library</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

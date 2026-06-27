@@ -1,0 +1,107 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Track Shipment - BookStore{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="glass-panel p-4 p-md-5 mb-4">
+            <h2 class="fw-bold mb-3 text-dark text-center" style="font-family: 'Playfair Display', serif;"><i class="bi bi-geo-alt-fill text-primary me-2"></i>Track Your Order</h2>
+            <p class="text-muted text-center mb-4">Enter your Order Reference ID and email address to check delivery progress.</p>
+            
+            <form method="post" class="row g-3 justify-content-center mb-5">
+                {% csrf_token %}
+                <div class="col-md-5">
+                    <input type="number" name="order_id" class="form-control" placeholder="Order Reference ID (e.g. 1)" required>
+                </div>
+                <div class="col-md-5">
+                    <input type="email" name="email" class="form-control" placeholder="Billing Email Address" required>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-gradient-primary w-100 py-2.5">Track</button>
+                </div>
+            </form>
+
+            {% if error_message %}
+                <div class="alert alert-danger glass-panel border-danger-subtle text-center">{{ error_message }}</div>
+            {% endif %}
+
+            {% if order %}
+                <div class="glass-panel p-4 text-start border border-light-subtle" style="background: rgba(255,255,255,0.15) !important;">
+                    <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+                        <div>
+                            <h5 class="fw-bold text-dark m-0">Order Reference #{{ order.id }}</h5>
+                            <span class="text-muted small">Placed on {{ order.created_at|date:"M d, Y" }}</span>
+                        </div>
+                        <span class="badge {% if order.status == 'completed' %}bg-success{% elif order.status == 'cancelled' %}bg-danger{% else %}bg-warning{% endif %} px-3 py-2 text-uppercase fs-6">
+                            {{ order.status }}
+                        </span>
+                    </div>
+
+                    <!-- Progress timeline tracker -->
+                    {% if order.status != 'cancelled' %}
+                        <div class="row justify-content-between position-relative mb-5 pt-3">
+                            <!-- Horizontal progress line connector -->
+                            <div class="position-absolute top-50 start-0 w-100 bg-secondary-subtle" style="height: 4px; transform: translateY(-50%); z-index: 1;"></div>
+                            <div class="position-absolute top-50 start-0 bg-primary" style="height: 4px; transform: translateY(-50%); z-index: 1; width: {% if order.status == 'completed' %}100%{% elif order.status == 'shipped' %}66%{% elif order.status == 'processing' %}33%{% else %}10%{% endif %};"></div>
+
+                            <!-- Bullet 1: Placed -->
+                            <div class="col-3 text-center position-relative z-3">
+                                <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center bg-primary text-white fs-5 shadow-sm" style="width: 42px; height: 42px;">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                </div>
+                                <h6 class="fw-bold text-dark mt-2 small">Order Placed</h6>
+                                <span class="text-muted small">Pending validation</span>
+                            </div>
+
+                            <!-- Bullet 2: Processing -->
+                            <div class="col-3 text-center position-relative z-3">
+                                <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center {% if order.status != 'created' and order.status != 'pending' %}bg-primary text-white{% else %}bg-secondary text-white-50{% endif %} fs-5 shadow-sm" style="width: 42px; height: 42px;">
+                                    <i class="bi bi-box-seam-fill"></i>
+                                </div>
+                                <h6 class="fw-bold text-dark mt-2 small">Processing</h6>
+                                <span class="text-muted small">Packing catalog items</span>
+                            </div>
+
+                            <!-- Bullet 3: Shipped -->
+                            <div class="col-3 text-center position-relative z-3">
+                                <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center {% if order.status == 'shipped' or order.status == 'completed' %}bg-primary text-white{% else %}bg-secondary text-white-50{% endif %} fs-5 shadow-sm" style="width: 42px; height: 42px;">
+                                    <i class="bi bi-truck"></i>
+                                </div>
+                                <h6 class="fw-bold text-dark mt-2 small">Dispatched</h6>
+                                <span class="text-muted small">In transit to destination</span>
+                            </div>
+
+                            <!-- Bullet 4: Delivered -->
+                            <div class="col-3 text-center position-relative z-3">
+                                <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center {% if order.status == 'completed' %}bg-primary text-white{% else %}bg-secondary text-white-50{% endif %} fs-5 shadow-sm" style="width: 42px; height: 42px;">
+                                    <i class="bi bi-house-door-fill"></i>
+                                </div>
+                                <h6 class="fw-bold text-dark mt-2 small">Delivered</h6>
+                                <span class="text-muted small">Signed receipt check</span>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-danger text-center">
+                            <i class="bi bi-x-circle-fill me-2"></i>This order has been cancelled and cannot be tracked.
+                        </div>
+                    {% endif %}
+
+                    <!-- Summary particulars -->
+                    <div class="row g-3 small">
+                        <div class="col-6 text-muted">Destination Address:</div>
+                        <div class="col-6 text-end fw-semibold text-dark">{{ order.address }}, {{ order.city }}</div>
+
+                        <div class="col-6 text-muted">Billed Recipient:</div>
+                        <div class="col-6 text-end fw-semibold text-dark">{{ order.first_name }} {{ order.last_name }}</div>
+
+                        <div class="col-6 text-muted">Payment Reference:</div>
+                        <div class="col-6 text-end text-dark text-truncate" style="max-width: 250px;">{{ order.payment_id|default:"Awaiting authorization" }}</div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

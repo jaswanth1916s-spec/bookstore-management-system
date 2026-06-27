@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BookStore{% endblock %}</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/assistant.css' %}">
+    {% block extra_css %}{% endblock %}
+    <script>
+        // Apply theme instantly before DOM paints to prevent flickering
+        (function() {
+            const theme = localStorage.getItem('theme') || 'light';
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark-theme');
+            }
+        })();
+    </script>
+</head>
+<body>
+    {% csrf_token %}
+    
+    <!-- Custom Cursor Glow -->
+    <div class="cursor-glow" id="cursor-glow"></div>
+
+    <!-- Animated Loading Screen -->
+    <div class="loader-wrapper" id="loader-wrapper">
+        <div class="book-loader">
+            <div class="book-loader-page"></div>
+            <div class="book-loader-page"></div>
+            <div class="book-loader-page"></div>
+        </div>
+        <h4 class="text-primary fw-bold" style="font-family: 'Playfair Display', serif;">Loading Wisdom...</h4>
+    </div>
+
+    <!-- Interactive Ambient Canvas Background -->
+    <canvas id="ambient-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-glass">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'books:book_list' %}">
+                <i class="bi bi-book-half me-2"></i>BookStore
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'books:book_list' %}"><i class="bi bi-house-door me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'books:about' %}"><i class="bi bi-info-circle me-1"></i>About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'books:contact' %}"><i class="bi bi-envelope me-1"></i>Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'books:qa' %}"><i class="bi bi-question-circle me-1"></i>Q&A</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarExplore" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-compass me-1"></i>Explore
+                        </a>
+                        <ul class="dropdown-menu glass-panel">
+                            <li><a class="dropdown-item" href="{% url 'books:blog_list' %}"><i class="bi bi-journal-richtext me-2"></i>Insights Blog</a></li>
+                            <li><a class="dropdown-item" href="{% url 'books:offers_list' %}"><i class="bi bi-tags me-2"></i>Special Offers</a></li>
+                            <li><a class="dropdown-item" href="{% url 'books:authors_list' %}"><i class="bi bi-people me-2"></i>Authors</a></li>
+                            <li><a class="dropdown-item" href="{% url 'books:publishers_list' %}"><i class="bi bi-building me-2"></i>Publishers</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{% url 'orders:order_tracking' %}"><i class="bi bi-geo-alt me-2"></i>Track Order</a></li>
+                        </ul>
+                    </li>
+                    {% if user.is_authenticated and user.is_staff %}
+                    <li class="nav-item">
+                        <a class="nav-link text-warning" href="{% url 'books:admin_dashboard' %}"><i class="bi bi-speedometer2 me-1"></i>Admin Panel</a>
+                    </li>
+                    {% endif %}
+                </ul>
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <!-- Light/Dark Mode Toggle Button -->
+                    <li class="nav-item">
+                        <button class="theme-toggle-btn me-2" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+                            <i class="bi bi-moon-stars"></i>
+                        </button>
+                    </li>
+
+                    <li class="nav-item me-3">
+                        <a class="nav-link position-relative" href="{% url 'cart:cart_detail' %}" id="cart-nav-link">
+                            <span class="me-1"><i class="bi bi-cart3 me-1"></i>Cart</span>
+                            {% with total_items=cart|length %}
+                                <span class="badge bg-danger cart-badge {% if not total_items %}d-none{% endif %}" id="cart-badge-count">
+                                    {{ total_items|default:0 }}
+                                </span>
+                            {% endwith %}
+                        </a>
+                    </li>
+                    
+                    {% if user.is_authenticated %}
+                        <li class="nav-item me-3">
+                            <a class="nav-link position-relative" href="{% url 'books:wishlist_detail' %}" id="wishlist-nav-link">
+                                <span class="me-1"><i class="bi bi-heart me-1"></i>Wishlist</span>
+                                <span class="badge bg-danger wishlist-badge {% if not wishlist_count %}d-none{% endif %}" id="wishlist-badge-count">
+                                    {{ wishlist_count|default:0 }}
+                                </span>
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle me-1"></i>{% firstof user.get_full_name user.email "Account" %}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end glass-panel">
+                                <li><a class="dropdown-item" href="{% url 'accounts:dashboard' %}"><i class="bi bi-speedometer2 me-2"></i>My Dashboard</a></li>
+                                <li><a class="dropdown-item" href="{% url 'orders:order_list' %}"><i class="bi bi-bag-check me-2"></i>My Orders</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form id="logout-form" action="{% url 'logout' %}" method="post" style="display: none;">
+                                        {% csrf_token %}
+                                    </form>
+                                    <a class="dropdown-item text-danger" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                        <i class="bi bi-box-arrow-right me-2"></i>Logout
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item me-2">
+                            <a class="nav-link" href="{% url 'login' %}"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'accounts:register' %}"><i class="bi bi-person-plus me-1"></i>Register</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    <div class="container mt-3">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show glass-panel shadow-sm" role="alert" style="border-left: 4px solid var(--primary-color);">
+                    <div class="d-flex align-items-center text-dark">
+                        <i class="bi bi-info-circle-fill me-2 text-primary"></i>
+                        {{ message }}
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <!-- Main Content -->
+    <main class="container my-4" style="flex: 1;">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-white py-5 mt-5">
+        <div class="container">
+            <div class="row g-4 text-center text-md-start">
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3" style="font-family: 'Playfair Display', serif;"><i class="bi bi-book-half me-2"></i>BookStore</h5>
+                    <p class="text-white-50 small">Your destination for reading, learning, and expanding your horizons. Build your personal library, save wishlist items, and query our interactive AI librarian anytime.</p>
+                </div>
+                <div class="col-md-4 text-md-center">
+                    <h5 class="fw-bold mb-3" style="font-family: 'Playfair Display', serif;">Quick Links</h5>
+                    <ul class="list-unstyled d-flex flex-wrap justify-content-center gap-3 mb-2">
+                        <li><a href="{% url 'books:book_list' %}" class="text-white-50 text-decoration-none small">Home</a></li>
+                        <li><a href="{% url 'books:about' %}" class="text-white-50 text-decoration-none small">About</a></li>
+                        <li><a href="{% url 'books:contact' %}" class="text-white-50 text-decoration-none small">Contact</a></li>
+                        <li><a href="{% url 'books:qa' %}" class="text-white-50 text-decoration-none small">Q&A</a></li>
+                        <li><a href="{% url 'books:blog_list' %}" class="text-white-50 text-decoration-none small">Blog</a></li>
+                        <li><a href="{% url 'books:offers_list' %}" class="text-white-50 text-decoration-none small">Offers</a></li>
+                        <li><a href="{% url 'orders:order_tracking' %}" class="text-white-50 text-decoration-none small">Track Order</a></li>
+                    </ul>
+                    <ul class="list-unstyled d-flex flex-wrap justify-content-center gap-3 small">
+                        <li><a href="{% url 'books:privacy_policy' %}" class="text-white-50 text-decoration-none small">Privacy</a></li>
+                        <li><a href="{% url 'books:terms_conditions' %}" class="text-white-50 text-decoration-none small">Terms</a></li>
+                        <li><a href="{% url 'books:help_center' %}" class="text-white-50 text-decoration-none small">Help</a></li>
+                        <li><a href="{% url 'books:returns_policy' %}" class="text-white-50 text-decoration-none small">Returns</a></li>
+                        <li><a href="{% url 'books:shipping_policy' %}" class="text-white-50 text-decoration-none small">Shipping</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <h5 class="fw-bold mb-3" style="font-family: 'Playfair Display', serif;">Connect with Us</h5>
+                    <div class="d-flex justify-content-md-end justify-content-center gap-3 mb-2">
+                        <a href="#" class="text-white-50 fs-5"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white-50 fs-5"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="text-white-50 fs-5"><i class="bi bi-instagram"></i></a>
+                        <a href="https://github.com/yourusername/bookstore-management-system" class="text-white-50 fs-5"><i class="bi bi-github"></i></a>
+                    </div>
+                    <p class="text-white-50 small mb-0">&copy; {% now "Y" %} BookStore. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot Assistant Widget Panel UI -->
+    <div id="chatbot-panel" class="chatbot-panel">
+        <div class="chatbot-header">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-chat-dots-fill me-2 fs-5"></i>
+                <h6 class="mb-0 fw-semibold" style="font-family: 'Poppins', sans-serif;">BookStore Assistant</h6>
+            </div>
+            <button type="button" class="btn-close btn-close-white btn-sm" id="chatbot-close"></button>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages">
+            <div class="chatbot-msg bot">
+                <p>Hello! I'm your context-aware BookStore AI Assistant. Ask me to find books, check prices, recommend reading material, or query your cart. Try clicking one of the suggestions below!</p>
+            </div>
+        </div>
+        <div class="chat-suggestions-container" id="chat-suggestions">
+            <span class="chat-chip" onclick="sendQuickReply('Show best sellers')">🔥 Best Sellers</span>
+            <span class="chat-chip" onclick="sendQuickReply('Recommend an AI book')">🤖 Recommend AI</span>
+            <span class="chat-chip" onclick="sendQuickReply('Is Pythonic Thinking in stock?')">📦 Stock Check</span>
+            <span class="chat-chip" onclick="sendQuickReply('Help')">💡 Help</span>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbot-input" placeholder="Type a message..." autocomplete="off">
+            <button type="button" id="chatbot-send"><i class="bi bi-send-fill"></i></button>
+        </div>
+    </div>
+    <button id="chatbot-toggle" class="chatbot-toggle" title="Chat with us">
+        <i class="bi bi-chat-dots-fill"></i>
+    </button>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/chatbot.js' %}"></script>
+    
+    <script>
+        // Setup Dark/Light Theme Switching
+        const themeToggleBtn = document.getElementById('theme-toggle-btn');
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark-theme');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            themeToggleBtn.querySelector('i').className = isDark ? 'bi bi-sun' : 'bi bi-moon-stars';
+            showToast(`Theme switched to ${isDark ? 'Dark' : 'Light'} Mode`, 'info');
+        });
+
+        // Sync button icon on page load
+        if (document.documentElement.classList.contains('dark-theme')) {
+            themeToggleBtn.querySelector('i').className = 'bi bi-sun';
+            document.body.classList.add('dark-theme');
+        }
+
+        // Loader Dismissal on Load
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader-wrapper');
+            loader.classList.add('fade-out');
+            setTimeout(() => loader.remove(), 500);
+        });
+
+        // Ambient Background Canvas Particles
+        const canvas = document.getElementById('ambient-canvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 6 + 1;
+                    this.speedX = Math.random() * 0.4 - 0.2;
+                    this.speedY = Math.random() * 0.4 - 0.2;
+                    this.alpha = Math.random() * 0.5 + 0.1;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+                }
+                draw() {
+                    ctx.fillStyle = `rgba(99, 102, 241, ${this.alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < 40; i++) {
+                particles.push(new Particle());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // Custom Cursor Glow follow mouse
+        const cursorGlow = document.getElementById('cursor-glow');
+        if (cursorGlow) {
+            document.addEventListener('mousemove', (e) => {
+                cursorGlow.style.left = e.clientX + 'px';
+                cursorGlow.style.top = e.clientY + 'px';
+                cursorGlow.style.opacity = '1';
+            });
+            document.addEventListener('mouseleave', () => {
+                cursorGlow.style.opacity = '0';
+            });
+            // Glow scale up on interactive elements
+            document.querySelectorAll('a, button, .book-card, .chat-chip').forEach(el => {
+                el.addEventListener('mouseenter', () => cursorGlow.classList.add('cursor-hovering'));
+                el.addEventListener('mouseleave', () => cursorGlow.classList.remove('cursor-hovering'));
+            });
+        }
+
+        // Helper for Quick Replies
+        function sendQuickReply(text) {
+            const input = document.getElementById('chatbot-input');
+            if (input) {
+                input.value = text;
+                document.getElementById('chatbot-send').click();
+            }
+        }
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

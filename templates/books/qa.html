@@ -1,0 +1,124 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Frequently Asked Questions - BookStore{% endblock %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-md-8 mx-auto text-center">
+        <h1 class="display-5 fw-bold mb-3" style="font-family: 'Playfair Display', serif;">Questions & Answers</h1>
+        <p class="lead text-muted">Find answers to commonly asked questions about payment security, order processing, shipping, and returns.</p>
+        
+        <!-- Search FAQ Form -->
+        <form method="get" action="{% url 'books:qa' %}" class="d-flex gap-2 max-width-md mx-auto mt-4" style="max-width: 500px;">
+            <div class="input-group">
+                <span class="input-group-text bg-transparent border-end-0 form-control-glass text-muted"><i class="bi bi-search"></i></span>
+                <input class="form-control form-control-glass border-start-0 ps-0" type="search" name="q" value="{{ query }}" placeholder="Search questions or answers...">
+            </div>
+            <button class="btn btn-gradient-primary px-4" type="submit">Search</button>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Category Tabs Sidebar -->
+    <div class="col-md-3 mb-4">
+        <div class="sidebar-glass">
+            <h5 class="mb-3 fw-bold text-dark"><i class="bi bi-tag-fill text-primary me-2"></i>Q&A Categories</h5>
+            <div class="list-group list-group-glass">
+                <a href="{% url 'books:qa' %}" class="list-group-item list-group-item-glass {% if not cat_filter %}active{% endif %}">
+                    All Categories
+                </a>
+                <a href="{% url 'books:qa' %}?cat=general" class="list-group-item list-group-item-glass {% if cat_filter == 'general' %}active{% endif %}">
+                    General
+                </a>
+                <a href="{% url 'books:qa' %}?cat=orders" class="list-group-item list-group-item-glass {% if cat_filter == 'orders' %}active{% endif %}">
+                    Orders & Checkout
+                </a>
+                <a href="{% url 'books:qa' %}?cat=shipping" class="list-group-item list-group-item-glass {% if cat_filter == 'shipping' %}active{% endif %}">
+                    Shipping & Delivery
+                </a>
+                <a href="{% url 'books:qa' %}?cat=returns" class="list-group-item list-group-item-glass {% if cat_filter == 'returns' %}active{% endif %}">
+                    Returns & Refunds
+                </a>
+                <a href="{% url 'books:qa' %}?cat=payment" class="list-group-item list-group-item-glass {% if cat_filter == 'payment' %}active{% endif %}">
+                    Payment Security
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Accordion List -->
+    <div class="col-md-9 mb-4">
+        {% if faqs %}
+            <div class="accordion accordion-flush glass-panel p-3" id="faqAccordion">
+                {% for faq in faqs %}
+                    <div class="accordion-item bg-transparent border-bottom border-light-subtle py-2">
+                        <h2 class="accordion-header" id="heading-{{ faq.id }}">
+                            <button class="accordion-button collapsed bg-transparent fw-semibold text-dark fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{ faq.id }}" aria-expanded="false" aria-controls="collapse-{{ faq.id }}">
+                                <i class="bi bi-question-circle text-primary me-2 fs-5"></i>{{ faq.question }}
+                            </button>
+                        </h2>
+                        <div id="collapse-{{ faq.id }}" class="accordion-collapse collapse" aria-labelledby="heading-{{ faq.id }}" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted py-3">
+                                <p class="mb-3">{{ faq.answer }}</p>
+                                <div class="d-flex align-items-center gap-2 small">
+                                    <span>Was this helpful?</span>
+                                    <button class="btn btn-sm btn-outline-primary px-2.5 py-0.5 rounded-pill faq-vote-btn" data-faq-id="{{ faq.id }}">
+                                        <i class="bi bi-hand-thumbs-up-fill me-1"></i>Yes (<span class="vote-count">{{ faq.helpful_votes }}</span>)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="glass-panel p-5 text-center">
+                <i class="bi bi-patch-question text-muted display-4 mb-3"></i>
+                <h5>No questions found</h5>
+                <p class="text-muted mb-0">Try clearing filters or search keywords to browse all FAQs.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Add helpful vote AJAX click handler
+    document.querySelectorAll('.faq-vote-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const faqId = this.dataset.faqId;
+            const voteSpan = this.querySelector('.vote-count');
+            const clickedBtn = this;
+            
+            // Read CSRF
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]')?.value || '';
+            
+            fetch(`/qa/faq/vote/${faqId}/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    voteSpan.textContent = data.votes;
+                    clickedBtn.disabled = true;
+                    clickedBtn.classList.remove('btn-outline-primary');
+                    clickedBtn.classList.add('btn-success');
+                    showToast('Thank you for your feedback!', 'success');
+                }
+            })
+            .catch(err => {
+                console.error('Error voting:', err);
+                showToast('Failed to cast vote. Try again.', 'danger');
+            });
+        });
+    });
+});
+</script>
+{% endblock %}

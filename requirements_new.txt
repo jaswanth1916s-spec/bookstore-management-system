@@ -1,0 +1,15 @@
+Django==5.0.1
+djangorestframework==3.14.0
+Pillow==12.1.0
+python-dotenv==1.0.1
+crispy-bootstrap5==2024.2
+django-crispy-forms==2.1
+phonenumbers==8.13.30
+django-phonenumber-field==8.0.0
+python-stdnum==1.19
+django-debug-toolbar==4.3.0
+whitenoise==6.6.0
+gunicorn==21.2.0
+python-decouple==3.8
+dj-database-url==2.1.0
+django-extensions==3.2.3

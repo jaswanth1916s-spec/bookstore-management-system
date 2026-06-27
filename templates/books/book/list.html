@@ -1,0 +1,265 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}{% if category %}{{ category.name }}{% else %}All Books{% endif %} - BookStore{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Sidebar with Advanced Filters -->
+    <div class="col-md-3 mb-4">
+        <form method="get" action="{% url 'books:book_list' %}" id="filter-form">
+            <!-- Search & Filters Container -->
+            <div class="sidebar-glass p-3 mb-4">
+                <h5 class="mb-3 d-flex align-items-center fw-bold text-dark">
+                    <i class="bi bi-funnel-fill text-primary me-2"></i>Filters
+                    {% if query or category_slugs or author_filter or publisher_filter or language_filter or rating_filter or price_min or price_max or in_stock_only or sort_by %}
+                        <a href="{% url 'books:book_list' %}" class="ms-auto text-decoration-none small text-danger fw-normal">Clear All</a>
+                    {% endif %}
+                </h5>
+
+                <!-- Search Input -->
+                <div class="mb-3">
+                    <label class="form-label text-muted small fw-semibold">Keywords</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-end-0 form-control-glass text-muted"><i class="bi bi-search"></i></span>
+                        <input class="form-control form-control-glass border-start-0 ps-0" type="search" name="q" value="{{ query }}" placeholder="Search title, author, tags...">
+                    </div>
+                </div>
+
+                <!-- Sort By -->
+                <div class="mb-3">
+                    <label class="form-label text-muted small fw-semibold">Sort By</label>
+                    <select name="sort" class="form-select form-control-glass" onchange="document.getElementById('filter-form').submit();">
+                        <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Newest Arrivals</option>
+                        <option value="oldest" {% if sort_by == 'oldest' %}selected{% endif %}>Oldest</option>
+                        <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+                        <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+                        <option value="rating" {% if sort_by == 'rating' %}selected{% endif %}>Highest Rated</option>
+                        <option value="popularity" {% if sort_by == 'popularity' %}selected{% endif %}>Popularity</option>
+                    </select>
+                </div>
+
+                <!-- Price Range -->
+                <div class="mb-3">
+                    <label class="form-label text-muted small fw-semibold">Price Range (₹)</label>
+                    <div class="d-flex gap-2">
+                        <input type="number" name="price_min" value="{{ price_min }}" placeholder="Min" class="form-control form-control-glass text-center">
+                        <span class="align-self-center text-muted">-</span>
+                        <input type="number" name="price_max" value="{{ price_max }}" placeholder="Max" class="form-control form-control-glass text-center">
+                    </div>
+                </div>
+
+                <!-- Minimum Rating -->
+                <div class="mb-3">
+                    <label class="form-label text-muted small fw-semibold">Minimum Rating</label>
+                    <select name="rating" class="form-select form-control-glass">
+                        <option value="">Any Rating</option>
+                        <option value="4.5" {% if rating_filter == '4.5' %}selected{% endif %}>4.5★ & above</option>
+                        <option value="4.0" {% if rating_filter == '4.0' %}selected{% endif %}>4.0★ & above</option>
+                        <option value="3.5" {% if rating_filter == '3.5' %}selected{% endif %}>3.5★ & above</option>
+                    </select>
+                </div>
+
+                <!-- Author Filter -->
+                <div class="mb-3">
+                    <label class="form-label text-muted small fw-semibold">Author</label>
+                    <select name="author" class="form-select form-control-glass">
+                        <option value="">All Authors</option>
+                        {% for auth in distinct_authors %}
+                            <option value="{{ auth }}" {% if author_filter == auth %}selected{% endif %}>{{ auth }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Publisher Filter -->
+                <div class="mb-3">
+                    <label class="form-label text-muted small fw-semibold">Publisher</label>
+                    <select name="publisher" class="form-select form-control-glass">
+                        <option value="">All Publishers</option>
+                        {% for pub in distinct_publishers %}
+                            <option value="{{ pub }}" {% if publisher_filter == pub %}selected{% endif %}>{{ pub }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Language Filter -->
+                <div class="mb-3">
+                    <label class="form-label text-muted small fw-semibold">Language</label>
+                    <select name="language" class="form-select form-control-glass">
+                        <option value="">All Languages</option>
+                        {% for lang in distinct_languages %}
+                            <option value="{{ lang }}" {% if language_filter == lang %}selected{% endif %}>{{ lang }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Availability -->
+                <div class="mb-4">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" name="in_stock" value="1" id="inStockCheck" {% if in_stock_only == '1' %}checked{% endif %}>
+                        <label class="form-check-label text-muted small fw-semibold" for="inStockCheck">In Stock Only</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-gradient-primary w-100 py-2.5">
+                    <i class="bi bi-filter me-2"></i>Apply Filters
+                </button>
+            </div>
+
+            <!-- Categories Selection Panel -->
+            <div class="sidebar-glass p-3">
+                <h5 class="mb-3 d-flex align-items-center fw-bold text-dark">
+                    <i class="bi bi-grid-fill text-primary me-2"></i>Categories
+                </h5>
+                <div style="max-height: 250px; overflow-y: auto; padding-right: 5px;">
+                    {% for c in categories %}
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" name="category" value="{{ c.slug }}" id="cat-{{ c.slug }}"
+                                   {% if c.slug in category_slugs or category == c %}checked{% endif %}>
+                            <label class="form-check-label small" for="cat-{{ c.slug }}">
+                                {{ c.name }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Book List -->
+    <div class="col-md-9">
+        <div class="row align-items-center mb-4">
+            <div class="col-12">
+                <h1 class="mb-1 display-5">{% if category %}{{ category.name }}{% else %}All Books{% endif %}</h1>
+                {% if category %}
+                    <p class="text-muted fs-5">{{ category.description|default:"" }}</p>
+                {% else %}
+                    <p class="text-muted fs-5">Explore our wide collection of curated titles.</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="row">
+            {% for book in books %}
+            <div class="col-lg-4 col-sm-6 mb-4">
+                <div class="book-card">
+                    <!-- Out of Stock Badge -->
+                    {% if not book.available %}
+                        <div class="out-of-stock-overlay">Out of Stock</div>
+                    {% endif %}
+                    
+                    <!-- Wishlist Toggle Button (Floating) -->
+                    {% if user.is_authenticated %}
+                        <button class="wishlist-heart-btn {% if book.id in wishlist_book_ids %}active{% endif %}" 
+                                data-product-id="{{ book.id }}" 
+                                title="{% if book.id in wishlist_book_ids %}Remove from Wishlist{% else %}Add to Wishlist{% endif %}">
+                            <i class="bi {% if book.id in wishlist_book_ids %}bi-heart-fill{% else %}bi-heart{% endif %}"></i>
+                        </button>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="wishlist-heart-btn" title="Sign in to save to wishlist">
+                            <i class="bi bi-heart"></i>
+                        </a>
+                    {% endif %}
+                    
+                    <!-- Book Cover -->
+                    <div class="book-cover-container">
+                        <a href="{{ book.get_absolute_url }}">
+                            {% if book.cover_image %}
+                                <img src="{{ book.cover_image.url }}" class="book-cover" alt="{{ book.title }}">
+                            {% else %}
+                                <img src="https://via.placeholder.com/300x450?text={{ book.title|urlencode }}" class="book-cover" alt="{{ book.title }}">
+                            {% endif %}
+                        </a>
+                    </div>
+                    
+                    <!-- Book Information -->
+                    <div class="card-body d-flex flex-column p-4">
+                        <span class="badge bg-light text-primary border mb-2 align-self-start">{{ book.category.name }}</span>
+                        <h5 class="card-title text-truncate-2 mb-1" title="{{ book.title }}">
+                            <a href="{{ book.get_absolute_url }}" class="text-decoration-none text-dark">{{ book.title }}</a>
+                        </h5>
+                        <p class="card-text text-muted small mb-3">by {{ book.author }}</p>
+                        
+                        <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="fs-4 fw-bold text-dark">₹{{ book.price }}</span>
+                                {% if book.available %}
+                                    <span class="text-success small"><i class="bi bi-check-circle-fill me-1"></i>In Stock</span>
+                                {% else %}
+                                    <span class="text-danger small"><i class="bi bi-x-circle-fill me-1"></i>Unavailable</span>
+                                {% endif %}
+                            </div>
+                            
+                            {% if book.available %}
+                                <form action="{% url 'cart:cart_add' book.id %}" method="post" class="add-to-cart-form d-flex gap-2">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="quantity" value="1">
+                                    <button type="submit" class="btn btn-gradient-primary w-100 py-2.5">
+                                        <i class="bi bi-cart-plus me-2"></i>Add to Cart
+                                    </button>
+                                </form>
+                            {% else %}
+                                <button class="btn btn-secondary w-100 py-2.5" disabled>Out of Stock</button>
+                            {% endif %}
+                            <a href="{{ book.get_absolute_url }}" class="btn btn-glass-outline w-100 mt-2 py-2">Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="glass-panel p-5 text-center my-4">
+                    <i class="bi bi-journal-x display-2 text-muted mb-3"></i>
+                    <h3>No Books Found</h3>
+                    <p class="text-muted">We couldn't find any books in this category.</p>
+                    <a href="{% url 'books:book_list' %}" class="btn btn-gradient-primary mt-3">Reset Search</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if books.has_other_pages %}
+        <nav aria-label="Page navigation" class="mt-5">
+            <ul class="pagination justify-content-center gap-2">
+                {% if books.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link glass-panel py-2 px-3 text-dark border-0" href="?page=1" aria-label="First">
+                            <i class="bi bi-chevron-double-left"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link glass-panel py-2 px-3 text-dark border-0" href="?page={{ books.previous_page_number }}" aria-label="Previous">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    </li>
+                {% endif %}
+                
+                {% for i in books.paginator.page_range %}
+                    {% if books.number == i %}
+                        <li class="page-item"><span class="page-link btn-gradient-primary py-2 px-3 text-white border-0">{{ i }}</span></li>
+                    {% elif i > books.number|add:'-3' and i < books.number|add:'3' %}
+                        <li class="page-item">
+                            <a class="page-link glass-panel py-2 px-3 text-dark border-0" href="?page={{ i }}">{{ i }}</a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+                
+                {% if books.has_next %}
+                    <li class="page-item">
+                        <a class="page-link glass-panel py-2 px-3 text-dark border-0" href="?page={{ books.next_page_number }}" aria-label="Next">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link glass-panel py-2 px-3 text-dark border-0" href="?page={{ books.paginator.num_pages }}" aria-label="Last">
+                            <i class="bi bi-chevron-double-right"></i>
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Publishers Directory - BookStore{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 text-center mb-4">
+        <h1 class="fw-bold text-dark" style="font-family: 'Playfair Display', serif;">Publishers Directory</h1>
+        <p class="text-muted">Browse publication groups and house catalogs</p>
+        <hr class="mx-auto" style="width: 80px; height: 3px; background: var(--primary-color);">
+    </div>
+</div>
+
+<div class="row justify-content-center mb-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="input-group glass-panel p-1">
+            <span class="input-group-text bg-transparent border-0 text-muted"><i class="bi bi-search"></i></span>
+            <input type="text" id="publisher-search" class="form-control bg-transparent border-0 text-dark" placeholder="Search publisher houses...">
+        </div>
+    </div>
+</div>
+
+<div class="row g-3" id="publishers-container">
+    {% for publisher in publishers %}
+        <div class="col-sm-6 col-md-4 col-lg-3 publisher-card" data-name="{{ publisher|lower }}">
+            <div class="glass-panel p-3 h-100 text-center d-flex flex-column justify-content-center align-items-center" style="transition: var(--transition-smooth); background: rgba(255,255,255,0.15) !important;">
+                <div class="rounded-circle bg-success-subtle text-success fs-3 d-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                    <i class="bi bi-building"></i>
+                </div>
+                <h6 class="fw-bold text-dark text-truncate w-100 mb-2">{{ publisher }}</h6>
+                <a href="{% url 'books:book_list' %}?publisher={{ publisher }}" class="btn btn-sm btn-outline-primary mt-2">
+                    Browse Books
+                </a>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12 text-center py-5">
+            <h5 class="text-muted">No publishers registered in catalog.</h5>
+        </div>
+    {% endfor %}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('publisher-search');
+    const cards = document.querySelectorAll('.publisher-card');
+    
+    searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        cards.forEach(card => {
+            const name = card.getAttribute('data-name');
+            if (name.includes(query)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

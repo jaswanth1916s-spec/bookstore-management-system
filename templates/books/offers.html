@@ -1,0 +1,68 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Special Offers & Deals - BookStore{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 text-center mb-5">
+        <h1 class="fw-bold text-dark" style="font-family: 'Playfair Display', serif;"><i class="bi bi-tags-fill text-danger me-2"></i>Special Offers & Sales</h1>
+        <p class="text-muted">High-quality literature at unbeatable bargain prices</p>
+        <hr class="mx-auto" style="width: 80px; height: 3px; background: var(--primary-color);">
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for book in books %}
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="book-card">
+                <div class="book-cover-container">
+                    <span class="badge bg-danger position-absolute top-2 start-2 z-3 shadow-sm font-monospace">-{{ book.discount|stringformat:"d" }}%</span>
+                    {% if book.cover_image %}
+                        <img src="{{ book.cover_image.url }}" alt="{{ book.title }}" class="book-cover">
+                    {% else %}
+                        <div class="d-flex align-items-center justify-content-center text-white-50 fs-1 h-100" style="background: var(--dark-gradient);">
+                            <i class="bi bi-book"></i>
+                        </div>
+                    {% endif %}
+                    <div class="position-absolute top-0 end-0 p-2 z-3">
+                        <button onclick="toggleWishlist({{ book.id }}, this)" class="btn btn-sm btn-light rounded-circle shadow-sm border-0" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-heart text-danger"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="p-3 d-flex flex-column flex-grow-1 text-start">
+                    <span class="text-primary small fw-semibold text-uppercase font-monospace mb-1">{{ book.category.name }}</span>
+                    <h6 class="fw-bold text-dark mb-1 text-truncate" title="{{ book.title }}">
+                        <a href="{{ book.get_absolute_url }}" class="text-dark text-decoration-none hover-primary">{{ book.title }}</a>
+                    </h6>
+                    <p class="text-muted small mb-2 text-truncate">by {{ book.author }}</p>
+                    
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="text-warning me-2 small">
+                            <i class="bi bi-star-fill"></i>
+                            <span class="text-dark fw-bold small ms-1">{{ book.rating }}</span>
+                        </div>
+                        <span class="text-muted small">({{ book.reviews_count }})</span>
+                    </div>
+                    
+                    <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top">
+                        <div>
+                            <span class="text-muted text-decoration-line-through small me-1">₹{{ book.price }}</span>
+                            <span class="fw-bold text-primary fs-5">₹{{ book.get_discounted_price }}</span>
+                        </div>
+                        <button onclick="addToCart({{ book.id }})" class="btn btn-sm btn-gradient-primary rounded-circle" style="width: 32px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center;" title="Add to Cart">
+                            <i class="bi bi-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12 text-center py-5">
+            <h5 class="text-muted">No discounted items in stock right now. Check back soon!</h5>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Shopping Cart - BookStore{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="display-6 mb-4"><i class="bi bi-cart3 text-primary me-2"></i>Shopping Cart</h1>
+            
+            {% if cart|length > 0 %}
+                <div class="glass-panel p-4 mb-4">
+                    <div class="table-responsive">
+                        <table class="table table-glass align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col" style="width: 45%;">Product</th>
+                                    <th scope="col" style="width: 15%;">Price</th>
+                                    <th scope="col" style="width: 15%;">Quantity</th>
+                                    <th scope="col" style="width: 15%;">Total</th>
+                                    <th scope="col" style="width: 10%;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in cart %}
+                                    {% with book=item.product %}
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <a href="{{ book.get_absolute_url }}" class="me-3 d-block border rounded overflow-hidden shadow-sm" style="width: 70px; height: 105px;">
+                                                    {% if book.cover_image %}
+                                                        <img src="{{ book.cover_image.url }}" alt="{{ book.title }}" class="w-100 h-100 object-fit-cover">
+                                                    {% else %}
+                                                        <img src="https://via.placeholder.com/120x180?text={{ book.title|urlencode }}" alt="{{ book.title }}" class="w-100 h-100 object-fit-cover">
+                                                    {% endif %}
+                                                </a>
+                                                <div>
+                                                    <h6 class="mb-1 text-truncate" style="max-width: 250px;">
+                                                        <a href="{{ book.get_absolute_url }}" class="text-decoration-none text-dark fw-semibold">{{ book.title }}</a>
+                                                    </h6>
+                                                    <p class="text-muted small mb-1">by {{ book.author }}</p>
+                                                    <span class="badge bg-light text-primary border small">{{ book.category.name }}</span>
+                                                    {% if not book.available %}
+                                                        <span class="badge bg-danger ms-1">Unavailable</span>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="fw-medium">₹{{ item.price }}</td>
+                                        <td>
+                                            <form action="{% url 'cart:cart_update' book.id %}" method="post" class="d-flex align-items-center">
+                                                {% csrf_token %}
+                                                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="20" class="form-control form-control-glass text-center quantity-input" style="width: 60px;">
+                                                <button type="submit" class="btn btn-gradient-primary py-2 px-2.5 ms-2" title="Update Quantity">
+                                                    <i class="bi bi-arrow-clockwise"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                        <td class="fw-semibold text-dark">₹{{ item.total_price }}</td>
+                                        <td>
+                                            <form action="{% url 'cart:cart_remove' book.id %}" method="post">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-gradient-danger py-2 px-2.5" title="Remove Item">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {% endwith %}
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Cart Totals & Actions -->
+                <div class="row align-items-center">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'books:book_list' %}" class="btn btn-glass-outline">
+                                <i class="bi bi-arrow-left me-2"></i>Continue Shopping
+                            </a>
+                            <a href="{% url 'cart:cart_clear' %}" class="btn btn-gradient-danger" id="clear-cart-link">
+                                <i class="bi bi-trash-fill me-2"></i>Clear Cart
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="glass-panel d-inline-block p-4 text-start" style="min-width: 320px;">
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="text-muted">Subtotal:</span>
+                                <span class="fw-semibold text-dark">₹{{ cart.get_total_price }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-4 border-top pt-3">
+                                <span class="fs-5 fw-bold">Total:</span>
+                                <span class="fs-4 fw-extrabold text-primary">₹{{ cart.get_total_price }}</span>
+                            </div>
+                            <a href="{% url 'orders:order_create' %}" class="btn btn-gradient-primary w-100 py-3 text-center d-block">
+                                Proceed to Checkout<i class="bi bi-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="glass-panel p-5 text-center my-4">
+                    <i class="bi bi-cart-x display-1 text-muted mb-3"></i>
+                    <h3>Your cart is empty</h3>
+                    <p class="text-muted">Looks like you haven't added any books to your cart yet.</p>
+                    <a href="{% url 'books:book_list' %}" class="btn btn-gradient-primary mt-3">
+                        <i class="bi bi-book me-2"></i>Browse Books
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const qtyInputs = document.querySelectorAll('.quantity-input');
+        
+        qtyInputs.forEach(input => {
+            input.addEventListener('change', function() {
+                if (this.value < 1) this.value = 1;
+                if (this.value > 20) this.value = 20;
+            });
+            input.addEventListener('keydown', function(e) {
+                if (['e', 'E', '+', '-', '.'].includes(e.key)) {
+                    e.preventDefault();
+                }
+            });
+        });
+        
+        const clearCartLink = document.getElementById('clear-cart-link');
+        if (clearCartLink) {
+            clearCartLink.addEventListener('click', function(e) {
+                if (!confirm('Are you sure you want to clear all items in your cart?')) {
+                    e.preventDefault();
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

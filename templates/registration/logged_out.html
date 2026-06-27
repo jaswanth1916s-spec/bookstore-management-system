@@ -1,0 +1,13 @@
+{% extends "base/base.html" %}
+
+{% block title %}Logged out - BookStore{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="alert alert-info">
+    You’ve been logged out.
+    <a href="{% url 'login' %}" class="alert-link">Log in again</a>.
+  </div>
+</div>
+{% endblock %}
+

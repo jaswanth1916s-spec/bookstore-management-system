@@ -1,0 +1,102 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - BookStore{% endblock %}
+
+{% block content %}
+<div class="row g-5">
+    <!-- Contact Form Panel -->
+    <div class="col-lg-6">
+        <div class="glass-panel p-4 p-md-5">
+            <h2 class="mb-2 fw-bold" style="font-family: 'Playfair Display', serif;">Get in Touch</h2>
+            <p class="text-muted mb-4">Have questions about an order, a book, or partnerships? Send us a message and we'll reply within 24 hours.</p>
+            
+            <form method="post" action="{% url 'books:contact' %}" class="needs-validation" novalidate>
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="name" class="form-label small fw-semibold text-muted">Full Name</label>
+                    <input type="text" class="form-control form-control-glass py-2" id="name" name="name" required placeholder="John Doe">
+                    <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="email" class="form-label small fw-semibold text-muted">Email Address</label>
+                    <input type="email" class="form-control form-control-glass py-2" id="email" name="email" required placeholder="john@example.com">
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="subject" class="form-label small fw-semibold text-muted">Subject</label>
+                    <input type="text" class="form-control form-control-glass py-2" id="subject" name="subject" required placeholder="Order Inquiries, Feedback, etc.">
+                    <div class="invalid-feedback">Please enter a subject.</div>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="message" class="form-label small fw-semibold text-muted">Message</label>
+                    <textarea class="form-control form-control-glass" id="message" name="message" rows="5" required placeholder="Type your message here..."></textarea>
+                    <div class="invalid-feedback">Please enter your message.</div>
+                </div>
+                
+                <button type="submit" class="btn btn-gradient-primary w-100 py-2.5">
+                    <i class="bi bi-send-fill me-2"></i>Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Contact Info & Mock Map Panel -->
+    <div class="col-lg-6">
+        <div class="glass-panel p-4 p-md-5 mb-4">
+            <h3 class="mb-4 fw-bold" style="font-family: 'Playfair Display', serif;">Contact Details</h3>
+            
+            <div class="d-flex align-items-start mb-3">
+                <div class="fs-4 text-primary me-3 mt-1">
+                    <i class="bi bi-geo-alt-fill"></i>
+                </div>
+                <div>
+                    <h6 class="fw-semibold mb-1">Our Headquarters</h6>
+                    <p class="text-muted small mb-0">102 Knowledge Avenue, Silicon Park, Bangalore, KA, 560001</p>
+                </div>
+            </div>
+            
+            <div class="d-flex align-items-start mb-3">
+                <div class="fs-4 text-primary me-3 mt-1">
+                    <i class="bi bi-envelope-fill"></i>
+                </div>
+                <div>
+                    <h6 class="fw-semibold mb-1">Email Support</h6>
+                    <p class="text-muted small mb-0">support@bookstore.example.com</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-start">
+                <div class="fs-4 text-primary me-3 mt-1">
+                    <i class="bi bi-telephone-fill"></i>
+                </div>
+                <div>
+                    <h6 class="fw-semibold mb-1">Phone Inquiries</h6>
+                    <p class="text-muted small mb-0">+91 80 4455 6677 (Mon-Fri, 9am - 6pm IST)</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mock Map Widget -->
+        <div class="glass-panel overflow-hidden p-0 position-relative" style="height: 270px; border-radius: var(--border-radius-md);">
+            <!-- Mock Map Graphic using CSS and icons -->
+            <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center bg-dark text-center" style="background: radial-gradient(circle at center, #2e1065 0%, #0f172a 100%) !important;">
+                <i class="bi bi-geo-alt-fill text-danger fs-1 animate-bounce mb-2" style="animation: mapBounce 2s infinite alternate;"></i>
+                <h5 class="text-white fw-bold mb-1">Bangalore HQ Mockup Map</h5>
+                <p class="text-white-50 small">102 Knowledge Avenue, Bangalore</p>
+                <div class="badge bg-primary mt-2">12° 58' 23'' N, 77° 35' 45'' E</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes mapBounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+}
+</style>
+{% endblock %}

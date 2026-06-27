@@ -1,0 +1,50 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}BookStore Insights Blog{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 text-center mb-5">
+        <h1 class="fw-bold text-dark" style="font-family: 'Playfair Display', serif;">BookStore Insights</h1>
+        <p class="text-muted">Editorial articles, developer newsletters, book recommendations, and tech essays</p>
+        <hr class="mx-auto" style="width: 80px; height: 3px; background: var(--primary-color);">
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for post in posts %}
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-panel h-100 p-0 overflow-hidden d-flex flex-column" style="transition: var(--transition-smooth);">
+                <div class="ratio ratio-16x9 bg-dark">
+                    {% if post.cover_image %}
+                        <img src="{{ post.cover_image.url }}" alt="{{ post.title }}" class="object-fit-cover" style="transition: transform 0.5s;">
+                    {% else %}
+                        <div class="d-flex align-items-center justify-content-center text-white-50 fs-2" style="background: var(--dark-gradient);">
+                            <i class="bi bi-journal-richtext"></i>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle align-self-start mb-2 small">Insights</span>
+                    <h5 class="fw-bold text-dark mb-2 text-truncate-2" style="min-height: 48px;" title="{{ post.title }}">
+                        <a href="{% url 'books:blog_detail' post.slug %}" class="text-dark text-decoration-none hover-primary">{{ post.title }}</a>
+                    </h5>
+                    <p class="text-muted small text-truncate-3 mb-4">{{ post.content }}</p>
+                    
+                    <div class="mt-auto d-flex justify-content-between align-items-center border-top pt-3 small">
+                        <span class="text-dark fw-semibold"><i class="bi bi-person-fill text-muted me-1"></i>{{ post.author.first_name|default:"Staff" }}</span>
+                        <span class="text-muted"><i class="bi bi-calendar-event me-1"></i>{{ post.published_date|date:"M d, Y" }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12 text-center py-5">
+            <div class="fs-1 text-muted"><i class="bi bi-journal-x"></i></div>
+            <h5 class="fw-bold mt-3 text-dark">No blog posts seeded yet.</h5>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

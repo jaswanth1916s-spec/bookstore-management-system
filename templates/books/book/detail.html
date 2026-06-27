@@ -1,0 +1,202 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}{{ book.title }} - BookStore{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Book Details Container -->
+    <div class="col-lg-10 mx-auto">
+        <div class="glass-panel p-5 mb-5">
+            <div class="row g-5">
+                <!-- Book Cover Column -->
+                <div class="col-md-5">
+                    <div class="position-relative book-cover-container border rounded overflow-hidden shadow-sm" style="max-width: 360px; margin: 0 auto;">
+                        <!-- Out of Stock Badge -->
+                        {% if not book.available %}
+                            <div class="out-of-stock-overlay">Out of Stock</div>
+                        {% endif %}
+                        
+                        {% if book.cover_image %}
+                            <img src="{{ book.cover_image.url }}" class="w-100 h-100 object-fit-cover" alt="{{ book.title }}" style="aspect-ratio: 11/16;">
+                        {% else %}
+                            <img src="https://via.placeholder.com/400x600?text={{ book.title|urlencode }}" class="w-100 h-100 object-fit-cover" alt="{{ book.title }}" style="aspect-ratio: 11/16;">
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Book Meta/Actions Column -->
+                <div class="col-md-7 d-flex flex-column">
+                    <div class="mb-2">
+                        <span class="badge bg-light text-primary border px-3 py-2 rounded-pill">{{ book.category.name }}</span>
+                    </div>
+                    <h1 class="display-5 mb-2">{{ book.title }}</h1>
+                    <p class="fs-5 text-muted mb-4">by <span class="text-dark fw-medium">{{ book.author }}</span></p>
+                    
+                    <div class="d-flex align-items-center mb-4">
+                        <span class="fs-2 fw-bold text-dark me-3">₹{{ book.price }}</span>
+                        {% if book.available %}
+                            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">
+                                <i class="bi bi-check-circle-fill me-1"></i>In Stock
+                            </span>
+                        {% else %}
+                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-2 rounded-pill">
+                                <i class="bi bi-x-circle-fill me-1"></i>Out of Stock
+                            </span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 class="fw-semibold mb-2"><i class="bi bi-justify-left me-2 text-primary"></i>Description</h5>
+                        <div class="text-muted leading-relaxed" style="font-size: 0.95rem;">
+                            {{ book.description|linebreaks|default:"No description available for this book." }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 class="fw-semibold mb-3"><i class="bi bi-info-circle me-2 text-primary"></i>Specifications</h5>
+                        <div class="row row-cols-2 g-3">
+                            <div class="col">
+                                <small class="text-muted d-block">ISBN</small>
+                                <span class="fw-medium text-dark">{{ book.isbn|default:"N/A" }}</span>
+                            </div>
+                            <div class="col">
+                                <small class="text-muted d-block">Publication Date</small>
+                                <span class="fw-medium text-dark">{{ book.publication_date|date:"F Y"|default:"N/A" }}</span>
+                            </div>
+                            <div class="col">
+                                <small class="text-muted d-block">Format</small>
+                                <span class="fw-medium text-dark">Paperback</span>
+                            </div>
+                            <div class="col">
+                                <small class="text-muted d-block">Pages</small>
+                                <span class="fw-medium text-dark">{{ book.pages|default:"N/A" }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Forms -->
+                    <div class="mt-auto pt-4 border-top">
+                        {% if book.available %}
+                            <form action="{% url 'cart:cart_add' book.id %}" method="post" class="add-to-cart-form d-flex gap-3 align-items-center flex-wrap">
+                                {% csrf_token %}
+                                <div class="d-flex align-items-center">
+                                    <label for="quantity" class="me-2 text-muted small">Qty:</label>
+                                    <input type="number" name="quantity" id="quantity" min="1" max="20" value="1" class="form-control form-control-glass text-center" style="width: 70px;">
+                                </div>
+                                <button type="submit" class="btn btn-gradient-primary d-inline-flex align-items-center px-4 py-2.5">
+                                    <i class="bi bi-cart-plus me-2 fs-5"></i>Add to Cart
+                                </button>
+                                
+                                {% if user.is_authenticated %}
+                                    <button class="wishlist-heart-btn {% if book.id in wishlist_book_ids %}active{% endif %}" 
+                                            data-product-id="{{ book.id }}" 
+                                            type="button"
+                                            style="position: static !important; width: 46px; height: 46px;"
+                                            title="{% if book.id in wishlist_book_ids %}Remove from Wishlist{% else %}Add to Wishlist{% endif %}">
+                                        <i class="bi {% if book.id in wishlist_book_ids %}bi-heart-fill{% else %}bi-heart{% endif %} fs-5"></i>
+                                    </button>
+                                {% else %}
+                                    <a href="{% url 'login' %}" class="wishlist-heart-btn d-inline-flex align-items-center justify-content-center"
+                                       style="position: static !important; width: 46px; height: 46px;"
+                                       title="Sign in to save to wishlist">
+                                        <i class="bi bi-heart fs-5"></i>
+                                    </a>
+                                {% endif %}
+                            </form>
+                        {% else %}
+                            <div class="d-flex gap-3 align-items-center">
+                                <button class="btn btn-secondary px-4 py-2.5" disabled>Out of Stock</button>
+                                {% if user.is_authenticated %}
+                                    <button class="wishlist-heart-btn {% if book.id in wishlist_book_ids %}active{% endif %}" 
+                                            data-product-id="{{ book.id }}" 
+                                            type="button"
+                                            style="position: static !important; width: 46px; height: 46px;"
+                                            title="{% if book.id in wishlist_book_ids %}Remove from Wishlist{% else %}Add to Wishlist{% endif %}">
+                                        <i class="bi {% if book.id in wishlist_book_ids %}bi-heart-fill{% else %}bi-heart{% endif %} fs-5"></i>
+                                    </button>
+                                {% else %}
+                                    <a href="{% url 'login' %}" class="wishlist-heart-btn d-inline-flex align-items-center justify-content-center"
+                                       style="position: static !important; width: 46px; height: 46px;"
+                                       title="Sign in to save to wishlist">
+                                        <i class="bi bi-heart fs-5"></i>
+                                    </a>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Related Books -->
+{% if related_books %}
+<div class="row mt-4">
+    <div class="col-lg-10 mx-auto">
+        <h3 class="mb-4 d-flex align-items-center"><i class="bi bi-hand-thumbs-up text-primary me-2"></i>You May Also Like</h3>
+        <div class="row">
+            {% for r_book in related_books %}
+            <div class="col-md-3 col-6 mb-4">
+                <div class="book-card">
+                    <!-- Wishlist Button -->
+                    {% if user.is_authenticated %}
+                        <button class="wishlist-heart-btn {% if r_book.id in wishlist_book_ids %}active{% endif %}" 
+                                data-product-id="{{ r_book.id }}" 
+                                title="{% if r_book.id in wishlist_book_ids %}Remove from Wishlist{% else %}Add to Wishlist{% endif %}">
+                            <i class="bi {% if r_book.id in wishlist_book_ids %}bi-heart-fill{% else %}bi-heart{% endif %}"></i>
+                        </button>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="wishlist-heart-btn" title="Sign in to save to wishlist">
+                            <i class="bi bi-heart"></i>
+                        </a>
+                    {% endif %}
+                    
+                    <div class="book-cover-container">
+                        <a href="{{ r_book.get_absolute_url }}">
+                            {% if r_book.cover_image %}
+                                <img src="{{ r_book.cover_image.url }}" class="book-cover" alt="{{ r_book.title }}">
+                            {% else %}
+                                <img src="https://via.placeholder.com/200x300?text={{ r_book.title|urlencode }}" class="book-cover" alt="{{ r_book.title }}">
+                            {% endif %}
+                        </a>
+                    </div>
+                    <div class="card-body p-3 d-flex flex-column">
+                        <h6 class="card-title text-truncate mb-1">
+                            <a href="{{ r_book.get_absolute_url }}" class="text-decoration-none text-dark" title="{{ r_book.title }}">
+                                {{ r_book.title }}
+                            </a>
+                        </h6>
+                        <p class="card-text text-muted small mb-2 text-truncate">by {{ r_book.author }}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <span class="text-dark fw-bold">₹{{ r_book.price }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const qtyInput = document.getElementById('quantity');
+        if (qtyInput) {
+            qtyInput.addEventListener('change', function() {
+                if (this.value < 1) this.value = 1;
+                if (this.value > 20) this.value = 20;
+            });
+            qtyInput.addEventListener('keydown', function(e) {
+                if (['e', 'E', '+', '-', '.'].includes(e.key)) {
+                    e.preventDefault();
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

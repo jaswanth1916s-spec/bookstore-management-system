@@ -1,0 +1,72 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} - BookStore Blog{% endblock %}
+
+{% block content %}
+<div class="row g-4 justify-content-center">
+    <div class="col-lg-8">
+        <div class="glass-panel p-4 p-md-5 mb-4">
+            <!-- Article Header -->
+            <div class="text-center mb-4">
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle mb-2">Editorial</span>
+                <h1 class="fw-bold text-dark mb-3" style="font-family: 'Playfair Display', serif;">{{ post.title }}</h1>
+                <div class="d-flex justify-content-center align-items-center gap-3 text-muted small">
+                    <span><i class="bi bi-person-fill me-1"></i>By {{ post.author.first_name }} {{ post.author.last_name }}</span>
+                    <span>•</span>
+                    <span><i class="bi bi-calendar-event me-1"></i>{{ post.published_date|date:"F d, Y" }}</span>
+                </div>
+            </div>
+
+            <!-- Main Cover -->
+            {% if post.cover_image %}
+                <div class="ratio ratio-21x9 bg-dark rounded overflow-hidden mb-4 shadow-sm">
+                    <img src="{{ post.cover_image.url }}" alt="{{ post.title }}" class="object-fit-cover">
+                </div>
+            {% endif %}
+
+            <!-- Content body -->
+            <div class="text-start fs-5 text-muted leading-relaxed" style="white-space: pre-line;">
+                {{ post.content }}
+            </div>
+            
+            <!-- Footer controls -->
+            <hr class="my-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="{% url 'books:blog_list' %}" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Archive
+                </a>
+                <button onclick="navigator.clipboard.writeText(window.location.href); showToast('Link copied to clipboard!', 'success');" class="btn btn-outline-secondary">
+                    <i class="bi bi-share-fill me-1"></i>Share Article
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent side columns -->
+    <div class="col-lg-4">
+        <div class="glass-panel p-4">
+            <h5 class="fw-bold mb-3 text-dark border-bottom pb-2">Recent Updates</h5>
+            <div class="d-flex flex-column gap-3">
+                {% for rp in recent_posts %}
+                    <div class="d-flex gap-2 align-items-center text-start">
+                        <div class="flex-shrink-0 bg-dark rounded overflow-hidden" style="width: 70px; height: 50px;">
+                            {% if rp.cover_image %}
+                                <img src="{{ rp.cover_image.url }}" alt="{{ rp.title }}" class="w-100 h-100 object-fit-cover">
+                            {% endif %}
+                        </div>
+                        <div class="flex-grow-1 overflow-hidden">
+                            <h6 class="fw-bold text-dark text-truncate m-0">
+                                <a href="{% url 'books:blog_detail' rp.slug %}" class="text-dark text-decoration-none hover-primary">{{ rp.title }}</a>
+                            </h6>
+                            <span class="text-muted small">{{ rp.published_date|date:"M d, Y" }}</span>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-muted small m-0">No other updates yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

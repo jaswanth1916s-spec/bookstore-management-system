@@ -1,0 +1,660 @@
+/* ==========================================================================
+   BookStore Management System - Production Level Premium 3D Theme
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap');
+
+:root {
+    /* Light Theme Variables */
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --secondary-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --danger-gradient: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+    --dark-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    --accent-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    
+    --glass-bg: rgba(255, 255, 255, 0.45);
+    --glass-bg-hover: rgba(255, 255, 255, 0.65);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.45);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+    --glass-shadow-hover: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
+    
+    --bg-color: #f8fafc;
+    --bg-gradient: radial-gradient(circle at 10% 20%, rgba(243, 244, 246, 0.8) 0%, rgba(241, 245, 249, 1) 90%);
+    --text-color: #0f172a;
+    --text-muted: #64748b;
+    --card-bg: rgba(255, 255, 255, 0.55);
+    --border-color: rgba(15, 23, 42, 0.08);
+    --dark-color: #0f172a;
+    --card-hover-bg: rgba(255, 255, 255, 0.75);
+    
+    /* Border Radius & Transitions */
+    --border-radius-sm: 8px;
+    --border-radius-md: 16px;
+    --border-radius-lg: 24px;
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark-theme, :root.dark-theme, body.dark-theme {
+    /* Dark Theme Variables */
+    --primary-color: #818cf8;
+    --primary-hover: #6366f1;
+    --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    --secondary-gradient: linear-gradient(135deg, #34d399 0%, #059669 100%);
+    --dark-gradient: linear-gradient(135deg, #090d16 0%, #020617 100%);
+    
+    --glass-bg: rgba(15, 23, 42, 0.55);
+    --glass-bg-hover: rgba(30, 41, 59, 0.75);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+    --glass-shadow-hover: 0 12px 40px 0 rgba(0, 0, 0, 0.38);
+    
+    --bg-color: #0b0f19;
+    --bg-gradient: radial-gradient(circle at 10% 20%, #0e1322 0%, #04060b 100%);
+    --text-color: #f1f5f9;
+    --text-muted: #94a3b8;
+    --card-bg: rgba(15, 23, 42, 0.65);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --dark-color: #ffffff;
+    --card-hover-bg: rgba(20, 26, 46, 0.85);
+}
+
+/* ==========================================================================
+   General Styles & Canvas Backgrounds
+   ========================================================================== */
+
+body {
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    color: var(--dark-color);
+    transition: color 0.4s ease;
+}
+
+/* Canvas Ambient Particle Overlay */
+#ambient-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+    background: #6366f155;
+    border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* ==========================================================================
+   Animated Loading Screen (Opening Book)
+   ========================================================================== */
+
+.loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+    z-index: 100000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loader-wrapper.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.book-loader {
+    width: 64px;
+    height: 48px;
+    position: relative;
+    perspective: 150px;
+    margin-bottom: 20px;
+}
+
+.book-loader-page {
+    width: 32px;
+    height: 48px;
+    position: absolute;
+    left: 32px;
+    top: 0;
+    border: 3px solid var(--primary-color);
+    border-left: none;
+    border-radius: 0 4px 4px 0;
+    transform-origin: 0% 50%;
+    animation: book-flip 1.8s infinite linear;
+}
+
+.book-loader-page:nth-child(1) { animation-delay: 0.15s; }
+.book-loader-page:nth-child(2) { animation-delay: 0.3s; }
+.book-loader-page:nth-child(3) { animation-delay: 0.45s; }
+
+@keyframes book-flip {
+    0% { transform: rotateY(0deg); z-index: 10; }
+    50% { transform: rotateY(-180deg); z-index: 0; }
+    100% { transform: rotateY(-180deg); z-index: 0; }
+}
+
+.book-loader::before {
+    content: '';
+    position: absolute;
+    width: 32px;
+    height: 48px;
+    border: 3px solid var(--primary-color);
+    border-right: none;
+    border-radius: 4px 0 0 4px;
+    left: 0;
+    top: 0;
+}
+
+.book-loader::after {
+    content: '';
+    position: absolute;
+    width: 32px;
+    height: 48px;
+    border: 3px solid var(--primary-color);
+    border-left: none;
+    border-radius: 0 4px 4px 0;
+    left: 32px;
+    top: 0;
+}
+
+/* ==========================================================================
+   Custom Reading Cursor (Visual Indicator on Hover)
+   ========================================================================== */
+
+.cursor-glow {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 999999;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.1s;
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.cursor-hovering {
+    transform: translate(-50%, -50%) scale(1.6);
+    background: rgba(99, 102, 241, 0.15);
+    border-color: #8b5cf6;
+}
+
+/* ==========================================================================
+   Premium 3D Cards & Hover Tilts
+   ========================================================================== */
+
+.book-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: var(--glass-border);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--glass-shadow);
+    transition: var(--transition-smooth);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    perspective: 1000px;
+}
+
+.book-card:hover {
+    transform: translateY(-8px) rotateY(-8deg) rotateX(4deg);
+    background: var(--card-hover-bg);
+    box-shadow: 0 25px 50px rgba(99, 102, 241, 0.16);
+    border-color: rgba(99, 102, 241, 0.35);
+}
+
+.book-cover-container {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 11 / 16;
+    background: rgba(0, 0, 0, 0.05);
+    transform-style: preserve-3d;
+}
+
+.book-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.book-card:hover .book-cover {
+    transform: scale(1.08) translateZ(20px);
+}
+
+/* 3D Spine Simulation on Left Side */
+.book-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.25);
+    z-index: 6;
+    pointer-events: none;
+    box-shadow: inset 1px 0 2px rgba(0,0,0,0.1);
+}
+
+/* ==========================================================================
+   Bookshelf Display Container
+   ========================================================================== */
+
+.bookshelf-container {
+    position: relative;
+    padding-bottom: 18px;
+    margin-bottom: 40px;
+}
+
+.bookshelf-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 14px;
+    background: linear-gradient(180deg, #d97706 0%, #78350f 100%);
+    border-radius: 4px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25), 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 5;
+}
+
+/* ==========================================================================
+   Glassmorphism General Framework panels
+   ========================================================================== */
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: var(--glass-border);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--glass-shadow);
+    transition: var(--transition-smooth);
+}
+
+.glass-panel-hover:hover {
+    background: var(--glass-bg-hover);
+    box-shadow: var(--glass-shadow-hover);
+}
+
+/* Sidebar Panels styling */
+.sidebar-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: var(--glass-border);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--glass-shadow);
+    padding: 1.5rem;
+    transition: var(--transition-smooth);
+}
+
+.list-group-glass {
+    border-radius: var(--border-radius-sm);
+    overflow: hidden;
+    border: none;
+}
+
+.list-group-item-glass {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: none;
+    border-bottom: 1px solid var(--border-color) !important;
+    color: var(--text-color) !important;
+    font-weight: 500;
+    padding: 0.9rem 1.25rem;
+    transition: var(--transition-smooth);
+}
+
+.list-group-item-glass:last-child {
+    border-bottom: none !important;
+}
+
+.list-group-item-glass:hover {
+    background: rgba(99, 102, 241, 0.1) !important;
+    color: var(--primary-color) !important;
+    padding-left: 1.6rem;
+}
+
+.list-group-item-glass.active {
+    background: var(--primary-gradient) !important;
+    color: white !important;
+}
+
+/* ==========================================================================
+   Hero Banners & Visual Enhancements
+   ========================================================================== */
+
+.hero-banner-glass {
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.12) 0%, rgba(124, 58, 237, 0.08) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: var(--glass-border);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--glass-shadow);
+    padding: 5rem 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Floating Book Animations in Hero Section */
+.floating-book-icon {
+    position: absolute;
+    font-size: 4rem;
+    color: var(--primary-color);
+    opacity: 0.15;
+    animation: heroFloat 6s ease-in-out infinite alternate;
+}
+
+.floating-book-icon:nth-child(1) { top: 15%; right: 10%; animation-delay: 0s; }
+.floating-book-icon:nth-child(2) { bottom: 15%; left: 8%; animation-delay: 2s; }
+.floating-book-icon:nth-child(3) { top: 40%; right: 25%; animation-delay: 4s; }
+
+@keyframes heroFloat {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-20px) rotate(15deg); }
+}
+
+/* ==========================================================================
+   AI Chatbot Assistant Panel Drawer
+   ========================================================================== */
+
+.chatbot-panel {
+    background: var(--card-bg) !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+    border: var(--glass-border) !important;
+    color: var(--text-color) !important;
+}
+
+.chatbot-msg.bot {
+    background: rgba(99, 102, 241, 0.12) !important;
+    color: var(--text-color) !important;
+    border-radius: 12px 12px 12px 0px;
+    border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.chatbot-msg.user {
+    background: var(--primary-gradient) !important;
+    color: white !important;
+    border-radius: 12px 12px 0px 12px;
+    align-self: flex-end;
+}
+
+/* Typing Indicator Animation */
+.typing-dots span {
+    width: 8px;
+    height: 8px;
+    background-color: var(--text-muted);
+    border-radius: 50%;
+    display: inline-block;
+    animation: typing-bounce 1.4s infinite ease-in-out both;
+    margin: 0 2px;
+}
+.typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+.typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typing-bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1.0); }
+}
+
+/* Quick reply suggestion chips */
+.chat-suggestions-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.chat-chip {
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.18);
+    border-radius: 99px;
+    color: var(--primary-color);
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    font-weight: 550;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.chat-chip:hover {
+    background: var(--primary-gradient);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Star Ratings
+   ========================================================================== */
+
+.star-rating {
+    color: #f59e0b;
+}
+
+/* ==========================================================================
+   Light / Dark Theme Toggle Switch
+   ========================================================================== */
+
+.theme-toggle-btn {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.75);
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    transform: rotate(20deg);
+}
+
+/* ==========================================================================
+   Analytics Dashboard Elements
+   ========================================================================== */
+
+.stat-card-glass {
+    padding: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: justify;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: white;
+}
+
+
+/* ==========================================================================
+   Visibility & Accessibility Contrast Fixes
+   ========================================================================== */
+
+/* Dropdowns & Forms contrast */
+.form-control, .form-select, .form-control-glass {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important;
+    transition: var(--transition-smooth);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--card-hover-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 0.25rem rgba(99, 102, 241, 0.25) !important;
+}
+
+/* Ensure options inside select dropdown are visible */
+select option, .form-select option {
+    background-color: #ffffff !important;
+    color: #212529 !important;
+}
+
+html.dark-theme select option,
+html.dark-theme .form-select option {
+    background-color: #0b0f19 !important;
+    color: #f1f5f9 !important;
+}
+
+/* Dropdown menus (Bootstrap dropdowns) */
+.dropdown-menu {
+    background-color: var(--card-bg) !important;
+    border: var(--glass-border) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--glass-shadow);
+    padding: 0.5rem 0;
+}
+
+.dropdown-item {
+    color: var(--text-color) !important;
+    transition: var(--transition-smooth);
+}
+
+.dropdown-item:hover, .dropdown-item:focus {
+    background-color: rgba(99, 102, 241, 0.15) !important;
+    color: var(--primary-color) !important;
+}
+
+.dropdown-divider {
+    border-color: var(--border-color) !important;
+}
+
+/* Card titles and text tags visibility */
+.text-dark {
+    color: var(--text-color) !important;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* Table styling visibility */
+.table {
+    color: var(--text-color) !important;
+}
+
+.table th, .table td {
+    border-color: var(--border-color) !important;
+    background-color: transparent !important;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(99, 102, 241, 0.05) !important;
+}
+
+/* Pagination visibility */
+.page-link {
+    background-color: var(--card-bg) !important;
+    color: var(--primary-color) !important;
+    border-color: var(--border-color) !important;
+}
+
+.page-link:hover {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+}
+
+.page-item.active .page-link {
+    background: var(--primary-gradient) !important;
+    border-color: transparent !important;
+    color: white !important;
+}
+
+.page-item.disabled .page-link {
+    background-color: rgba(0,0,0,0.05) !important;
+    color: var(--text-muted) !important;
+    border-color: var(--border-color) !important;
+}
+
+
+/* ==========================================================================
+   Navbar Styling & Visibility Fix
+   ========================================================================== */
+.navbar-glass {
+    background: var(--card-bg) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: var(--transition-smooth);
+}
+
+.navbar-glass .navbar-brand {
+    color: var(--text-color) !important;
+    font-weight: 700;
+}
+
+.navbar-glass .nav-link {
+    color: var(--text-color) !important;
+    font-weight: 550;
+    transition: var(--transition-smooth);
+}
+
+.navbar-glass .nav-link:hover,
+.navbar-glass .nav-link:focus {
+    color: var(--primary-color) !important;
+}
+
+.navbar-glass .navbar-toggler-icon {
+    filter: invert(0.2);
+}
+
+html.dark-theme .navbar-glass .navbar-toggler-icon {
+    filter: invert(1);
+}

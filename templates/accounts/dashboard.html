@@ -1,0 +1,268 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}My Dashboard - BookStore{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- User Profile Summary Sidebar -->
+    <div class="col-lg-3 mb-4">
+        <div class="glass-panel p-4 text-center">
+            <div class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle fs-2 mb-3 shadow-sm" style="width: 80px; height: 80px; background: var(--primary-gradient) !important;">
+                {{ user.email|slice:":1"|upper }}
+            </div>
+            <h5 class="fw-bold mb-1 text-dark">{% firstof user.get_full_name user.email %}</h5>
+            
+            {% if user.is_staff %}
+                <span class="badge bg-warning text-dark mb-3"><i class="bi bi-shield-lock-fill me-1"></i>Staff Administrator</span>
+            {% else %}
+                <span class="badge bg-primary mb-3"><i class="bi bi-person-fill me-1"></i>Customer</span>
+            {% endif %}
+
+            <div class="list-group list-group-glass text-start mt-2">
+                <button class="list-group-item list-group-item-action list-group-item-glass active" id="profile-tab-btn" data-bs-toggle="pill" data-bs-target="#profile-tab">
+                    <i class="bi bi-person-circle me-2"></i>My Profile
+                </button>
+                <button class="list-group-item list-group-item-action list-group-item-glass" id="orders-tab-btn" data-bs-toggle="pill" data-bs-target="#orders-tab">
+                    <i class="bi bi-bag-check-fill me-2"></i>Order History
+                </button>
+                <button class="list-group-item list-group-item-action list-group-item-glass" id="bookmarks-tab-btn" data-bs-toggle="pill" data-bs-target="#bookmarks-tab">
+                    <i class="bi bi-bookmark-star-fill me-2"></i>My Bookmarks
+                </button>
+                <button class="list-group-item list-group-item-action list-group-item-glass" id="wishlist-tab-btn" data-bs-toggle="pill" data-bs-target="#wishlist-tab">
+                    <i class="bi bi-heart-fill me-2"></i>My Wishlist
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Main Panel -->
+    <div class="col-lg-9 mb-4">
+        <div class="tab-content">
+            <!-- PROFILE TAB -->
+            <div class="tab-pane fade show active" id="profile-tab">
+                <div class="glass-panel p-4 p-md-5">
+                    <h3 class="mb-4 fw-bold" style="font-family: 'Playfair Display', serif;"><i class="bi bi-person-gear text-primary me-2"></i>Profile Settings</h3>
+                    <form method="post" action="{% url 'accounts:dashboard' %}" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-6">
+                                <label for="first_name" class="form-label small fw-semibold text-muted">First Name</label>
+                                <input type="text" class="form-control form-control-glass py-2" id="first_name" name="first_name" value="{{ user.first_name }}">
+                            </div>
+                            <div class="col-sm-6">
+                                <label for="last_name" class="form-label small fw-semibold text-muted">Last Name</label>
+                                <input type="text" class="form-control form-control-glass py-2" id="last_name" name="last_name" value="{{ user.last_name }}">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-muted">Email Address (Primary Login)</label>
+                            <input type="email" class="form-control form-control-glass py-2 text-muted" value="{{ user.email }}" disabled>
+                            <span class="form-text small text-muted">Your email is used for shipping receipts and authentication.</span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="phone" class="form-label small fw-semibold text-muted">Phone Number</label>
+                            <input type="text" class="form-control form-control-glass py-2" id="phone" name="phone" value="{{ profile.phone_number|default:'' }}" placeholder="+91 XXXXX XXXXX">
+                        </div>
+
+                        <button type="submit" class="btn btn-gradient-primary px-4 py-2.5">
+                            <i class="bi bi-save2 me-2"></i>Save Changes
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ORDERS TAB -->
+            <div class="tab-pane fade" id="orders-tab">
+                <div class="glass-panel p-4 p-md-5">
+                    <h3 class="mb-4 fw-bold" style="font-family: 'Playfair Display', serif;"><i class="bi bi-bag-check-fill text-primary me-2"></i>Order Logs</h3>
+                    {% if orders %}
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead>
+                                    <tr class="text-muted small">
+                                        <th>Order ID</th>
+                                        <th>Date Placed</th>
+                                        <th>Billing Address</th>
+                                        <th>Total Paid</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for order in orders %}
+                                        <tr>
+                                            <td class="fw-bold">#{{ order.id }}</td>
+                                            <td class="small">{{ order.created_at|date:"M d, Y, h:i A" }}</td>
+                                            <td class="small text-truncate" style="max-width: 180px;">{{ order.address }}, {{ order.city }}</td>
+                                            <td class="fw-semibold">₹{{ order.get_total_cost }}</td>
+                                            <td>
+                                                {% if order.status == 'pending' %}
+                                                    <span class="badge bg-secondary">Pending</span>
+                                                {% elif order.status == 'processing' %}
+                                                    <span class="badge bg-info">Processing</span>
+                                                {% elif order.status == 'shipped' %}
+                                                    <span class="badge bg-primary">Shipped</span>
+                                                {% elif order.status == 'delivered' %}
+                                                    <span class="badge bg-success">Delivered</span>
+                                                {% elif order.status == 'cancelled' %}
+                                                    <span class="badge bg-danger">Cancelled</span>
+                                                {% else %}
+                                                    <span class="badge bg-dark">{{ order.status|capfirst }}</span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4 text-muted">
+                            <i class="bi bi-bag-x display-6 mb-2"></i>
+                            <p class="mb-0">You have not placed any orders yet.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- BOOKMARKS TAB -->
+            <div class="tab-pane fade" id="bookmarks-tab">
+                <div class="glass-panel p-4 p-md-5">
+                    <h3 class="mb-4 fw-bold" style="font-family: 'Playfair Display', serif;"><i class="bi bi-bookmark-star-fill text-primary me-2"></i>Saved Reading Progress</h3>
+                    {% if bookmarks %}
+                        <div class="row g-3">
+                            {% for bm in bookmarks %}
+                                <div class="col-md-6">
+                                    <div class="glass-panel p-3 d-flex flex-column h-100 border border-light-subtle">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h6 class="fw-bold mb-0"><a href="{{ bm.book.get_absolute_url }}" class="text-decoration-none text-dark">{{ bm.book.title }}</a></h6>
+                                            <a href="{% url 'accounts:delete_bookmark' bm.id %}" class="text-danger small" title="Delete Bookmark"><i class="bi bi-trash3-fill"></i></a>
+                                        </div>
+                                        <span class="badge bg-primary-subtle text-primary rounded-pill mb-2 align-self-start">Page: {{ bm.page_number|default:"Not specified" }}</span>
+                                        {% if bm.notes %}
+                                            <p class="small text-muted mb-0 bg-light-subtle p-2 rounded" style="font-style: italic;">"{{ bm.notes }}"</p>
+                                        {% endif %}
+                                        <span class="small text-muted mt-auto pt-2" style="font-size: 0.75rem;">Updated: {{ bm.updated_at|date:"M d, Y" }}</span>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4 text-muted">
+                            <i class="bi bi-bookmark-x display-6 mb-2"></i>
+                            <p class="mb-0">No active reading bookmarks saved. You can save your progress directly from book pages.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- WISHLIST TAB -->
+            <div class="tab-pane fade" id="wishlist-tab">
+                <div class="glass-panel p-4 p-md-5">
+                    <h3 class="mb-4 fw-bold" style="font-family: 'Playfair Display', serif;"><i class="bi bi-heart-fill text-primary me-2"></i>Wishlist Collection</h3>
+                    {% if wishlist_books %}
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                    <tr class="text-muted small">
+                                        <th>Book Cover</th>
+                                        <th>Book Title</th>
+                                        <th>Price</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for b in wishlist_books %}
+                                        <tr id="wish-row-{{ b.id }}">
+                                            <td style="width: 70px;">
+                                                {% if b.cover_image %}
+                                                    <img src="{{ b.cover_image.url }}" class="rounded shadow-sm" style="width: 50px; aspect-ratio: 11/16; object-fit: cover;">
+                                                {% else %}
+                                                    <div class="bg-secondary-subtle rounded d-flex align-items-center justify-content-center text-muted" style="width: 50px; aspect-ratio: 11/16;">
+                                                        <i class="bi bi-book small"></i>
+                                                    </div>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                <h6 class="mb-0"><a href="{{ b.get_absolute_url }}" class="text-decoration-none text-dark fw-semibold">{{ b.title }}</a></h6>
+                                                <span class="small text-muted">{{ b.author }}</span>
+                                            </td>
+                                            <td class="fw-bold">₹{{ b.price }}</td>
+                                            <td class="text-end">
+                                                <form action="{% url 'cart:cart_add' b.id %}" method="post" class="d-inline">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="quantity" value="1">
+                                                    <button type="submit" class="btn btn-sm btn-gradient-primary me-1"><i class="bi bi-cart-plus me-1"></i>Add</button>
+                                                </form>
+                                                <button class="btn btn-sm btn-outline-danger wishlist-remove-btn" data-book-id="{{ b.id }}"><i class="bi bi-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4 text-muted">
+                            <i class="bi bi-heartbreak display-6 mb-2"></i>
+                            <p class="mb-0">Your wishlist is currently empty.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Add custom class toggling for side list navigation
+    const buttons = document.querySelectorAll('#profile-tab-btn, #orders-tab-btn, #bookmarks-tab-btn, #wishlist-tab-btn');
+    buttons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            buttons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Wishlist AJAX Quick removal handler inside dashboard
+    document.querySelectorAll('.wishlist-remove-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const bookId = this.dataset.bookId;
+            const row = document.getElementById(`wish-row-${bookId}`);
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]')?.value || '';
+
+            fetch(`/wishlist/toggle/${bookId}/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    if (row) {
+                        row.classList.add('fade');
+                        setTimeout(() => row.remove(), 350);
+                    }
+                    showToast(data.message, 'success');
+                    
+                    // Update badge count
+                    const badge = document.getElementById('wishlist-badge-count');
+                    if (badge) {
+                        badge.textContent = data.count;
+                        if (data.count === 0) badge.classList.add('d-none');
+                    }
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                showToast('Failed to remove item.', 'danger');
+            });
+        });
+    });
+});
+</script>
+{% endblock %}

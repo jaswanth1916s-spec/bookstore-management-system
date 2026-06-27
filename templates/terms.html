@@ -1,0 +1,40 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Terms & Conditions - BookStore{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="glass-panel p-4 p-md-5 mb-4">
+            <h1 class="fw-bold mb-4 text-dark text-center" style="font-family: 'Playfair Display', serif;">Terms & Conditions</h1>
+            <p class="text-muted text-center mb-5">Last updated: June 27, 2026</p>
+            
+            <div class="text-start">
+                <section class="mb-4">
+                    <h5 class="fw-bold text-dark"><i class="bi bi-file-earmark-check-fill text-primary me-2"></i>1. Terms of Use</h5>
+                    <p class="text-muted">By accessing and using this Bookstore platform, you agree to comply with and be bound by these terms. This site is created to facilitate inventory updates, order placement, and developer API testing.</p>
+                </section>
+                
+                <section class="mb-4">
+                    <h5 class="fw-bold text-dark"><i class="bi bi-person-check-fill text-primary me-2"></i>2. User Accounts</h5>
+                    <p class="text-muted">You are responsible for maintaining the confidentiality of your account credentials. All activities occurring under your authenticated profile are your sole responsibility.</p>
+                </section>
+                
+                <section class="mb-4">
+                    <h5 class="fw-bold text-dark"><i class="bi bi-cart-check-fill text-primary me-2"></i>3. Ordering and Pricing</h5>
+                    <p class="text-muted">All prices listed are retail indicators. We reserve the right to cancel orders arising from catalog discrepancies. Payment is simulated via mock gateways and does not require actual currency.</p>
+                </section>
+                
+                <section class="mb-4">
+                    <h5 class="fw-bold text-dark"><i class="bi bi-journal-x text-primary me-2"></i>4. Intellectual Property</h5>
+                    <p class="text-muted">The unique book covers, title lists, specifications, and database seed content are for demonstrative purposes. Replication without consent is prohibited.</p>
+                </section>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="{% url 'books:book_list' %}" class="btn btn-gradient-primary px-4 py-2.5">Return to Library</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

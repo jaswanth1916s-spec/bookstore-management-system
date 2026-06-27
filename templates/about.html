@@ -1,0 +1,130 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}About Us - BookStore{% endblock %}
+
+{% block content %}
+<!-- Hero Header Section -->
+<div class="hero-banner-glass text-center mb-5">
+    <i class="bi bi-info-circle floating-book-icon" style="font-size: 5rem; top: 10%; left: 15%;"></i>
+    <i class="bi bi-mortarboard floating-book-icon" style="font-size: 4rem; bottom: 20%; right: 10%;"></i>
+    <h1 class="display-4 fw-bold mb-3" style="font-family: 'Playfair Display', serif;">Our Story & Vision</h1>
+    <p class="lead text-muted mx-auto" style="max-width: 700px;">Bridging the gap between timeless literature and modern tech. Discover the philosophy driving BookStore.</p>
+</div>
+
+<div class="row g-5 align-items-center mb-5">
+    <div class="col-lg-6">
+        <div class="glass-panel p-4 p-md-5">
+            <h2 class="mb-4 fw-bold" style="font-family: 'Playfair Display', serif;">The Bookstore Philosophy</h2>
+            <p>At BookStore, we believe reading is not just a hobby—it's a path to expansion. Books challenge our assumptions, broaden our empathy, and equip us with the knowledge to build a better future.</p>
+            <p>Founded in 2026, our platform serves as a modern haven for readers. By leveraging premium glassmorphic UI architectures, responsive layout frameworks, and smart database queries, we deliver an immersive library environment tailored to the digital age.</p>
+            <div class="row g-3 mt-2">
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-check-circle-fill text-success fs-4 me-2"></i>
+                        <span class="fw-semibold">500+ Premium Titles</span>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-check-circle-fill text-success fs-4 me-2"></i>
+                        <span class="fw-semibold">37 Dynamic Genres</span>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-check-circle-fill text-success fs-4 me-2"></i>
+                        <span class="fw-semibold">Smart AI Assistant</span>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-check-circle-fill text-success fs-4 me-2"></i>
+                        <span class="fw-semibold">Lightning Fast Delivery</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="glass-panel p-4 p-md-5" style="border-left: 6px solid var(--primary-color);">
+            <h3 class="mb-4 fw-bold" style="font-family: 'Playfair Display', serif;"><i class="bi bi-cpu text-primary me-2"></i>Technology Stack</h3>
+            <p class="text-muted small mb-4">BookStore is engineered with robust backend layers, secure relational databases, and a premium fluid styling architecture.</p>
+            
+            <div class="mb-3">
+                <div class="d-flex justify-content-between mb-1">
+                    <span class="fw-semibold">Backend Framework (Django 5.0)</span>
+                    <span class="text-muted small">90%</span>
+                </div>
+                <div class="progress" style="height: 6px; background: rgba(0,0,0,0.05);">
+                    <div class="progress-bar bg-primary" role="progressbar" style="width: 90%"></div>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <div class="d-flex justify-content-between mb-1">
+                    <span class="fw-semibold">Database Schema (MySQL)</span>
+                    <span class="text-muted small">85%</span>
+                </div>
+                <div class="progress" style="height: 6px; background: rgba(0,0,0,0.05);">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: 85%"></div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <div class="d-flex justify-content-between mb-1">
+                    <span class="fw-semibold">Styling Engine (CSS Custom Properties & Bootstrap)</span>
+                    <span class="text-muted small">95%</span>
+                </div>
+                <div class="progress" style="height: 6px; background: rgba(0,0,0,0.05);">
+                    <div class="progress-bar bg-warning" role="progressbar" style="width: 95%"></div>
+                </div>
+            </div>
+
+            <div>
+                <div class="d-flex justify-content-between mb-1">
+                    <span class="fw-semibold">Asynchronous AJAX Engine (JSON Fetch API)</span>
+                    <span class="text-muted small">80%</span>
+                </div>
+                <div class="progress" style="height: 6px; background: rgba(0,0,0,0.05);">
+                    <div class="progress-bar bg-info" role="progressbar" style="width: 80%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Story Timeline -->
+<div class="glass-panel p-4 p-md-5 mb-5">
+    <h2 class="text-center mb-5 fw-bold" style="font-family: 'Playfair Display', serif;">Our Milestone Timeline</h2>
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-4">
+            <div class="card bg-transparent border-0 text-center">
+                <div class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle fs-4 mb-3 mx-auto" style="width: 60px; height: 60px;">
+                    <i class="bi bi-flag-fill"></i>
+                </div>
+                <h5 class="fw-bold text-dark">Q1 2026: Foundation</h5>
+                <p class="text-muted small px-3">Initialization of Django MVT backend architecture, database model migrations, and basic authentication schemas.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-transparent border-0 text-center">
+                <div class="d-inline-flex align-items-center justify-content-center bg-success text-white rounded-circle fs-4 mb-3 mx-auto" style="width: 60px; height: 60px;">
+                    <i class="bi bi-cart-plus-fill"></i>
+                </div>
+                <h5 class="fw-bold text-dark">Q2 2026: E-Commerce Modules</h5>
+                <p class="text-muted small px-3">Adding session-based cart engines, wishlist toggles, checkout coupon calculations, and payment gateway simulation panels.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-transparent border-0 text-center">
+                <div class="d-inline-flex align-items-center justify-content-center bg-warning text-white rounded-circle fs-4 mb-3 mx-auto" style="width: 60px; height: 60px;">
+                    <i class="bi bi-cpu-fill"></i>
+                </div>
+                <h5 class="fw-bold text-dark">Q3 2026: AI & Premium Upgrade</h5>
+                <p class="text-muted small px-3">Upgraded to 3D tilt glassmorphic styling, Dark mode controls, particle grids, and database-searching AI chat widget.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

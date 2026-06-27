@@ -1,0 +1,172 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Developer API Docs - BookStore{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Sidebar Navigation -->
+    <div class="col-lg-3 mb-4">
+        <div class="glass-panel p-4 position-sticky" style="top: 20px;">
+            <h5 class="fw-bold mb-3 text-dark" style="font-family: 'Playfair Display', serif;"><i class="bi bi-terminal-fill text-primary me-2"></i>Developer Hub</h5>
+            <div class="list-group list-group-glass text-start">
+                <a href="#overview" class="list-group-item list-group-item-glass active"><i class="bi bi-info-circle-fill me-2"></i>Overview</a>
+                <a href="#books-endpoint" class="list-group-item list-group-item-glass"><i class="bi bi-book-half me-2"></i>Books Endpoint</a>
+                <a href="#categories-endpoint" class="list-group-item list-group-item-glass"><i class="bi bi-grid-fill me-2"></i>Categories Endpoint</a>
+                <a href="#reviews-endpoint" class="list-group-item list-group-item-glass"><i class="bi bi-star-fill me-2"></i>Reviews Endpoint</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Guides Content -->
+    <div class="col-lg-9 mb-4">
+        <!-- Overview -->
+        <div class="glass-panel p-4 p-md-5 mb-5" id="overview">
+            <h2 class="fw-bold mb-3 text-dark" style="font-family: 'Playfair Display', serif;">BookStore REST API</h2>
+            <p class="text-muted">Welcome to the BookStore developer API guide. Our REST API exposes endpoints in JSON format, supporting full catalog synchronization, specification lookups, and review integrations. All responses are encoded in UTF-8.</p>
+            <div class="alert alert-info glass-panel border border-info-subtle mt-4 d-flex align-items-center">
+                <i class="bi bi-info-circle-fill text-info fs-4 me-3"></i>
+                <div>
+                    <strong>Base API URL:</strong> <code class="bg-light px-2 py-0.5 rounded text-dark fs-6">http://127.0.0.1:8000/api/</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Books Endpoint -->
+        <div class="glass-panel p-4 p-md-5 mb-5" id="books-endpoint">
+            <div class="d-flex align-items-center mb-3">
+                <span class="badge bg-success me-2 px-2.5 py-1.5 fs-6">GET</span>
+                <h3 class="fw-bold m-0 text-dark" style="font-family: 'Playfair Display', serif;">/api/books/</h3>
+            </div>
+            <p class="text-muted">Retrieve a paginated collection of catalog books. Supports search parameters, category filters, and ordering parameters.</p>
+            
+            <h6 class="fw-bold text-dark mt-4">Query Parameters:</h6>
+            <div class="table-responsive mb-4">
+                <table class="table table-bordered small">
+                    <thead>
+                        <tr class="bg-light">
+                            <th>Parameter</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>q</code></td>
+                            <td>string</td>
+                            <td>Keyword search in title, author, description, or tags.</td>
+                        </tr>
+                        <tr>
+                            <td><code>category</code></td>
+                            <td>string</td>
+                            <td>Filter by category slug name (e.g. <code>programming</code>).</td>
+                        </tr>
+                        <tr>
+                            <td><code>ordering</code></td>
+                            <td>string</td>
+                            <td>Sort fields: <code>price</code>, <code>rating</code>, <code>created_at</code> (prefix <code>-</code> for descending).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h6 class="fw-bold text-dark mb-2">Example response:</h6>
+            <pre class="bg-dark text-success p-3 rounded small" style="max-height: 250px; overflow-y: auto;">
+{
+  "count": 518,
+  "next": "http://127.0.0.1:8000/api/books/?page=2",
+  "previous": null,
+  "results": [
+    {
+      "id": 1,
+      "title": "Clean Code Principles",
+      "subtitle": "A handbook of agile software craftsmanship",
+      "author": "Dr. 1 Robert C. Martin",
+      "publisher": "O'Reilly Media",
+      "publication_date": "2024-05-12",
+      "isbn": "9783161484101",
+      "language": "English",
+      "price": "899.00",
+      "discount": "10.00",
+      "rating": "4.85",
+      "stock": 42,
+      "available": true,
+      "format": "Paperback"
+    }
+  ]
+}
+            </pre>
+        </div>
+
+        <!-- Categories Endpoint -->
+        <div class="glass-panel p-4 p-md-5 mb-5" id="categories-endpoint">
+            <div class="d-flex align-items-center mb-3">
+                <span class="badge bg-success me-2 px-2.5 py-1.5 fs-6">GET</span>
+                <h3 class="fw-bold m-0 text-dark" style="font-family: 'Playfair Display', serif;">/api/categories/</h3>
+            </div>
+            <p class="text-muted">Retrieve read-only records of all bookstore genres and categories.</p>
+
+            <h6 class="fw-bold text-dark mb-2">Example response:</h6>
+            <pre class="bg-dark text-success p-3 rounded small">
+[
+  {
+    "id": 1,
+    "name": "Technology",
+    "slug": "technology",
+    "description": "Curated collection of premier literature and resources on Technology."
+  },
+  {
+    "id": 2,
+    "name": "Programming",
+    "slug": "programming",
+    "description": "Curated collection of premier literature and resources on Programming."
+  }
+]
+            </pre>
+        </div>
+
+        <!-- Reviews Endpoint -->
+        <div class="glass-panel p-4 p-md-5 mb-4" id="reviews-endpoint">
+            <div class="d-flex align-items-center mb-3">
+                <span class="badge bg-primary me-2 px-2.5 py-1.5 fs-6">POST</span>
+                <h3 class="fw-bold m-0 text-dark" style="font-family: 'Playfair Display', serif;">/api/reviews/</h3>
+            </div>
+            <p class="text-muted">Post a rating review comment on a specific book. Requires user authentication.</p>
+
+            <h6 class="fw-bold text-dark mt-4">Request Body (JSON):</h6>
+            <pre class="bg-dark text-warning p-3 rounded small">
+{
+  "book": 1,
+  "rating": 5,
+  "comment": "Absolutely brilliant textbook on code quality and patterns!"
+}
+            </pre>
+
+            <h6 class="fw-bold text-dark mt-4">Response Payload (201 Created):</h6>
+            <pre class="bg-dark text-success p-3 rounded small">
+{
+  "id": 12,
+  "book": 1,
+  "user_email": "developer@example.com",
+  "rating": 5,
+  "comment": "Absolutely brilliant textbook on code quality and patterns!",
+  "created_at": "2026-06-27T12:00:00Z"
+}
+            </pre>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Add tab class switching highlights for scroll spy or clicks
+    const links = document.querySelectorAll('.list-group-item-glass');
+    links.forEach(link => {
+        link.addEventListener('click', function() {
+            links.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+});
+</script>
+{% endblock %}

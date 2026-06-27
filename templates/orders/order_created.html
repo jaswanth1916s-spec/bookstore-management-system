@@ -1,0 +1,44 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Order Confirmed - BookStore{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="glass-panel p-4 p-md-5 text-center mb-4">
+            <div class="d-inline-flex align-items-center justify-content-center bg-success text-white rounded-circle fs-2 mb-3 shadow-sm" style="width: 70px; height: 70px; background: var(--secondary-gradient) !important;">
+                <i class="bi bi-patch-check-fill"></i>
+            </div>
+            <h2 class="fw-bold mb-2 text-dark" style="font-family: 'Playfair Display', serif;">Thank You for Your Order!</h2>
+            <p class="text-muted">Your order has been authorized and is now being processed. A confirmation receipt has been sent to <strong class="text-dark">{{ order.email }}</strong>.</p>
+            
+            <div class="glass-panel p-3 text-start mt-4 mb-4 border border-light-subtle" style="background: rgba(255,255,255,0.2) !important;">
+                <h6 class="fw-bold mb-2 text-dark border-bottom pb-2">Order Information Summary</h6>
+                <div class="row g-2 small">
+                    <div class="col-6 text-muted">Order Reference:</div>
+                    <div class="col-6 text-end fw-bold text-dark">#{{ order.id }}</div>
+                    
+                    <div class="col-6 text-muted">Payment Transaction ID:</div>
+                    <div class="col-6 text-end text-truncate fw-semibold text-dark" style="max-width: 220px;" title="{{ order.payment_id }}">{{ order.payment_id }}</div>
+
+                    <div class="col-6 text-muted">Amount Authorized:</div>
+                    <div class="col-6 text-end fw-bold text-primary">₹{{ order.get_total_cost }}</div>
+
+                    <div class="col-6 text-muted">Shipment Destination:</div>
+                    <div class="col-6 text-end text-dark">{{ order.address }}, {{ order.city }}</div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 justify-content-center">
+                <a href="{% url 'books:book_list' %}" class="btn btn-gradient-primary px-4 py-2.5">
+                    <i class="bi bi-house-door-fill me-1"></i>Continue Shopping
+                </a>
+                <a href="{% url 'orders:order_invoice' order.id %}" target="_blank" class="btn btn-outline-primary px-4 py-2.5">
+                    <i class="bi bi-file-earmark-pdf-fill me-1"></i>Print Receipt Invoice
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
